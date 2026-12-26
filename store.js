@@ -1,6 +1,6 @@
 // Local-first reactive store backed by localStorage
 
-import { createSeedState, createFreshState, getExerciseById, isoDate } from './data.js?v=2';
+import { createSeedState, createFreshState, getExerciseById, isoDate } from './data.js?v=3';
 
 const STORAGE_KEY = 'kinetic_fitness_state_v1';
 const KG_TO_LB = 2.20462;
