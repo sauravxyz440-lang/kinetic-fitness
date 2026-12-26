@@ -96,6 +96,70 @@
   --heat-4: #36700c;
 }
 
+/* Custom Accent Presets (Dark & Light) */
+[data-theme="dark"][data-accent="cyan"] {
+  --accent: #22d3ee;
+  --accent-strong: #67e8f9;
+  --accent-ink: #04161a;
+  --accent-soft: rgba(34, 211, 238, 0.14);
+  --heat-1: #113b44;
+  --heat-2: #0d6a7a;
+  --heat-3: #14a3bc;
+  --heat-4: #22d3ee;
+}
+[data-theme="light"][data-accent="cyan"] {
+  --accent: #0e7490;
+  --accent-strong: #155e75;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(14, 116, 144, 0.12);
+  --heat-1: #bfe9f2;
+  --heat-2: #6ecbe0;
+  --heat-3: #1fa3bf;
+  --heat-4: #0e7490;
+}
+
+[data-theme="dark"][data-accent="coral"] {
+  --accent: #fb7185;
+  --accent-strong: #fda4af;
+  --accent-ink: #25050b;
+  --accent-soft: rgba(251, 113, 133, 0.15);
+  --heat-1: #4c1722;
+  --heat-2: #8a2339;
+  --heat-3: #d64561;
+  --heat-4: #fb7185;
+}
+[data-theme="light"][data-accent="coral"] {
+  --accent: #be123c;
+  --accent-strong: #9f1239;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(190, 18, 60, 0.12);
+  --heat-1: #fbcad5;
+  --heat-2: #f58da4;
+  --heat-3: #e04167;
+  --heat-4: #be123c;
+}
+
+[data-theme="dark"][data-accent="violet"] {
+  --accent: #a78bfa;
+  --accent-strong: #c4b5fd;
+  --accent-ink: #170b33;
+  --accent-soft: rgba(167, 139, 250, 0.16);
+  --heat-1: #2f2056;
+  --heat-2: #503497;
+  --heat-3: #7d5cd4;
+  --heat-4: #a78bfa;
+}
+[data-theme="light"][data-accent="violet"] {
+  --accent: #6d28d9;
+  --accent-strong: #5b21b6;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(109, 40, 217, 0.12);
+  --heat-1: #ddd1fb;
+  --heat-2: #b499f5;
+  --heat-3: #8657e6;
+  --heat-4: #6d28d9;
+}
+
 /* Base Reset */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -1556,6 +1620,146 @@ button.list-row:hover {
   border-radius: var(--radius-sm);
   background: var(--surface-muted);
   border: 1px solid var(--border);
+}
+
+/* Sign-Up & Customization UI */
+button.profile-chip {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+button.profile-chip:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.signup-stepper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.step-pill {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.step-pill.active {
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.step-pill.done {
+  color: var(--accent);
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.option-card {
+  padding: 12px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.option-card:hover {
+  background: var(--surface-hover);
+}
+
+.option-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.option-card strong {
+  font-size: 0.9rem;
+}
+
+.option-card span {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.swatch-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.swatch-btn {
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.swatch-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.segmented button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.segmented button.active {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* Toast */
