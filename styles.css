@@ -1851,6 +1851,148 @@ button.profile-chip:hover {
   border-color: var(--border-strong);
 }
 
+/* Interactive 3D Exercise Model Viewer */
+.viewer3d-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.viewer3d-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #0b0e0c;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.viewer3d-stage:active {
+  cursor: grabbing;
+}
+
+.viewer3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.viewer3d-hud-top {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.viewer3d-badge {
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.viewer3d-phase {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(10, 14, 12, 0.72);
+  color: #f3f7f4;
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.viewer3d-hint {
+  position: absolute;
+  bottom: 9px;
+  right: 12px;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: rgba(10, 14, 12, 0.62);
+  color: rgba(243, 247, 244, 0.85);
+  font-size: 0.68rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.viewer3d-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.viewer3d-scrub-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.viewer3d-scrub-wrap input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.viewer3d-speed {
+  width: auto;
+  min-width: 72px;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.82rem;
+}
+
+.viewer3d-angles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.viewer3d-angle-btn {
+  min-height: 32px;
+  padding: 0 11px;
+  font-size: 0.78rem;
+}
+
+.viewer3d-legend {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.v3d-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.v3d-dot.primary {
+  background: var(--accent);
+}
+
+.v3d-dot.secondary {
+  background: var(--cyan);
+  margin-left: 6px;
+}
+
 /* Toast */
 .toast-region {
   position: fixed;
