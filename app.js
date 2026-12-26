@@ -8,7 +8,7 @@ import {
   ACCENT_PRESETS,
   getExerciseById,
   isoDate,
-} from './data.js?v=3';
+} from './data.js?v=4';
 import {
   getState,
   updateState,
@@ -30,9 +30,10 @@ import {
   getExercisePR,
   getMuscleBreakdown,
   addHydration,
-} from './store.js?v=3';
-import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=3';
-import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=3';
+} from './store.js?v=4';
+import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=4';
+import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=4';
+import { mountExercise3D } from './exercise3d.js?v=4';
 
 // UI transient state
 let currentRoute = 'dashboard';
@@ -47,6 +48,7 @@ let restInterval = null;
 let restRemainingSec = 0;
 let restTotalSec = 90;
 let lastFocusedBeforeModal = null;
+let active3DViewer = null;
 
 // DOM refs
 const mainEl = document.getElementById('main-content');
@@ -131,6 +133,10 @@ function openModal({ title, bodyHtml, footerHtml = '', onMount }) {
 
 function closeModal() {
   if (modalBackdrop.hidden) return;
+  if (active3DViewer) {
+    active3DViewer.destroy();
+    active3DViewer = null;
+  }
   modalBackdrop.hidden = true;
   modalBodyEl.innerHTML = '';
   modalFooterEl.innerHTML = '';
@@ -547,34 +553,10 @@ function openExerciseDetailModal(exerciseId) {
   if (!ex) return;
   const pr = getExercisePR(exerciseId);
   const st = getState();
-  const vid = ex.video;
-  const watchUrl = vid ? `https://www.youtube.com/watch?v=${encodeURIComponent(vid.videoId)}` : '';
-  const thumbUrl = vid ? `https://i.ytimg.com/vi/${encodeURIComponent(vid.videoId)}/hqdefault.jpg` : '';
-  const embedUrl = vid ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid.videoId)}?autoplay=1&rel=0` : '';
 
-  const videoSectionHtml = vid
-    ? `
-      <div class="video-section">
-        <div class="video-frame" id="ex-video-frame">
-          <button type="button" class="video-poster-btn" id="btn-play-ex-video" aria-label="Play video tutorial for ${escapeHtml(ex.name)}">
-            <img src="${thumbUrl}" alt="${escapeHtml(vid.title)}" loading="lazy" />
-            <span class="video-poster-overlay" aria-hidden="true">
-              <span class="video-play-circle">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
-                  <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
-                </svg>
-              </span>
-              <span class="video-play-caption">Play Tutorial Video</span>
-            </span>
-          </button>
-        </div>
-        <div class="video-meta-bar">
-          <span><strong>${escapeHtml(vid.title)}</strong> · ${escapeHtml(vid.channel)}</span>
-          <a href="${watchUrl}" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
-        </div>
-      </div>
-    `
-    : '';
+  const viewerSectionHtml = `
+    <div class="viewer3d-wrap" id="ex-3d-viewer" aria-label="Interactive 3D exercise animation"></div>
+  `;
 
   const keepInMindHtml =
     Array.isArray(ex.keepInMind) && ex.keepInMind.length
@@ -604,7 +586,7 @@ function openExerciseDetailModal(exerciseId) {
         <span class="badge">${escapeHtml(ex.difficulty)}</span>
         ${ex.secondary.map((sec) => `<span class="badge">+ ${escapeHtml(sec)}</span>`).join('')}
       </div>
-      ${videoSectionHtml}
+      ${viewerSectionHtml}
       <div class="grid-3">
         <div class="kpi-card">
           <span class="kpi-label">Best Load</span>
@@ -649,11 +631,11 @@ function openExerciseDetailModal(exerciseId) {
       </button>
     `,
     onMount: (body, footer) => {
-      body.querySelector('#btn-play-ex-video')?.addEventListener('click', () => {
-        const frame = body.querySelector('#ex-video-frame');
-        if (!frame || !embedUrl) return;
-        frame.innerHTML = `<iframe src="${embedUrl}" title="${escapeHtml(vid.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-      });
+      const viewerHost = body.querySelector('#ex-3d-viewer');
+      if (viewerHost) {
+        if (active3DViewer) active3DViewer.destroy();
+        active3DViewer = mountExercise3D(viewerHost, ex);
+      }
       footer.querySelector('[data-action="close-modal"]').addEventListener('click', closeModal);
       footer.querySelector('#btn-ex-add-active').addEventListener('click', () => {
         const wKg = pr.maxWeightKg || ex.defaultWeightKg || 0;
@@ -1185,7 +1167,7 @@ function renderDashboard() {
         <h2>Sign up in 20 seconds &amp; make Kinetic yours</h2>
         <p>Add your name, pick your fitness goal, choose your favorite theme color, and start fresh with your own workout log.</p>
         <div class="signup-trust-row">
-          <span class="badge">✓ 25 Video Guides</span>
+          <span class="badge">✓ 25 3D Exercises</span>
           <span class="badge">✓ 4 Color Themes</span>
           <span class="badge">✓ 5 Workout Plans</span>
           <span class="badge">✓ Custom Targets</span>
@@ -1546,7 +1528,7 @@ function renderActiveWorkoutView(active, unit, defaultRestSec) {
                   </p>
                 </div>
                 <div style="display:flex; gap:6px;">
-                  <button type="button" class="btn btn-ghost btn-sm" data-info-ex="${entry.exerciseId}">▶ Video &amp; Guide</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-info-ex="${entry.exerciseId}">🧊 3D Guide</button>
                   <button type="button" class="icon-btn icon-btn-sm" data-remove-ex="${exIdx}" aria-label="Remove ${escapeHtml(ex?.name || '')}">✕</button>
                 </div>
               </div>
@@ -1734,7 +1716,7 @@ function updateExerciseResults() {
               <div class="template-meta" style="margin-top:auto;">
                 <span class="badge">${escapeHtml(ex.equipment)}</span>
                 <span class="badge">${escapeHtml(ex.difficulty)}</span>
-                ${ex.video ? `<span class="badge badge-violet">▶ Video</span>` : ''}
+                <span class="badge badge-violet">3D Model</span>
                 ${pr.maxWeightKg > 0 ? `<span class="badge badge-cyan">PR ${formatWeight(pr.maxWeightKg)}</span>` : ''}
               </div>
             </button>
