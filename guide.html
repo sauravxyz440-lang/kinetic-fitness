@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetic — Fitness &amp; Workout Studio Guide</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm 13mm 15mm 13mm;
+    }
+
+    @page :first {
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    :root {
+      --bg-dark: #0d110e;
+      --bg-dark-card: #161d18;
+      --accent: #a3e635;
+      --accent-dark: #2f6b0b;
+      --accent-soft: #eef7df;
+      --accent-border: #cde4a3;
+      --ink: #111a14;
+      --ink-secondary: #3f4f44;
+      --ink-muted: #65766a;
+      --surface: #ffffff;
+      --surface-muted: #f4f7f4;
+      --border: #dde5de;
+      --amber: #9a4a06;
+      --amber-bg: #fff8eb;
+      --amber-border: #f2cf8a;
+      --violet: #5b21b6;
+      --violet-bg: #f3eeff;
+      --cyan: #0e7490;
+      --cyan-bg: #e7f6fa;
+      --coral: #be123c;
+      --coral-bg: #fef0f3;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.45;
+      font-size: 9.5pt;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    /* ================= COVER PAGE ================= */
+    .cover {
+      width: 210mm;
+      height: 297mm;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(163, 230, 53, 0.24), transparent 40%),
+        radial-gradient(circle at 12% 88%, rgba(34, 211, 238, 0.14), transparent 36%),
+        var(--bg-dark);
+      color: #f3f7f4;
+      padding: 20mm 18mm 16mm 18mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      overflow: hidden;
+    }
+
+    .cover-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cover-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(163, 230, 53, 0.16);
+      border: 1.5px solid rgba(163, 230, 53, 0.45);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-brand-name {
+      font-size: 16pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .cover-brand-sub {
+      font-size: 8pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #93a698;
+      font-weight: 600;
+    }
+
+    .cover-hero {
+      margin-top: 12mm;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cover-eyebrow {
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .cover-title {
+      font-size: 42pt;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      color: #ffffff;
+    }
+
+    .cover-title span {
+      color: var(--accent);
+    }
+
+    .cover-lead {
+      font-size: 12pt;
+      color: #b7c6bb;
+      max-width: 148mm;
+      line-height: 1.55;
+    }
+
+    .cover-stats {
+      margin-top: 10mm;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .cover-stat {
+      background: var(--bg-dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px 14px;
+    }
+
+    .cover-stat strong {
+      display: block;
+      font-size: 21pt;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .cover-stat span {
+      font-size: 8pt;
+      color: #9eb0a3;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .cover-features {
+      margin-top: 10mm;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cover-feat {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .cover-feat h3 {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .cover-feat p {
+      font-size: 8.6pt;
+      color: #a6b7ab;
+      line-height: 1.45;
+    }
+
+    .cover-toc {
+      margin-top: 8mm;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(163, 230, 53, 0.07);
+      border: 1px solid rgba(163, 230, 53, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cover-toc strong {
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .cover-toc p {
+      font-size: 8.8pt;
+      color: #d7e2da;
+    }
+
+    .cover-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.2pt;
+      color: #8fa294;
+    }
+
+    /* ================= CONTENT PAGES ================= */
+    .section-header {
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .section-eyebrow {
+      font-size: 7.5pt;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      font-size: 17pt;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .section-meta {
+      font-size: 8.2pt;
+      color: var(--ink-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    /* Templates Grid */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .tpl-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      background: var(--surface);
+      break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tpl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tpl-top h3 {
+      font-size: 11pt;
+      font-weight: 800;
+    }
+
+    .tpl-focus {
+      font-size: 8.2pt;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .tpl-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.3pt;
+    }
+
+    .tpl-table td {
+      padding: 2.5px 0;
+      border-top: 1px solid #edf2ed;
+    }
+
+    .tpl-table td:last-child {
+      text-align: right;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .tpl-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 7.2pt;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .badge-accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-dark); }
+    .badge-coral { background: var(--coral-bg); border-color: #f4b8c7; color: var(--coral); }
+    .badge-cyan { background: var(--cyan-bg); border-color: #a9dce8; color: var(--cyan); }
+    .badge-violet { background: var(--violet-bg); border-color: #d6c2fc; color: var(--violet); }
+
+    /* Quick Reference Card */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ref-box {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      border-radius: 8px;
+      padding: 8px 10px;
+      break-inside: avoid;
+    }
+
+    .ref-box h4 {
+      font-size: 8.6pt;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ref-box p, .ref-box li {
+      font-size: 8pt;
+      color: var(--ink-secondary);
+      line-height: 1.42;
+    }
+
+    .ref-box ul {
+      margin: 0;
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+
+    /* Muscle Group Heading */
+    .muscle-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px;
+      margin: 7px 0 6px 0;
+      border-radius: 7px;
+      background: var(--bg-dark);
+      color: #ffffff;
+      page-break-after: avoid;
+    }
+
+    .muscle-heading h2 {
+      font-size: 10.5pt;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .muscle-heading span {
+      font-size: 7.8pt;
+      color: #b4c4b8;
+      font-weight: 600;
+    }
+
+    /* Exercise Guide Card */
+    .ex-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      background: var(--surface);
+      break-inside: avoid;
+    }
+
+    .ex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #edf2ed;
+      margin-bottom: 5px;
+    }
+
+    .ex-title-wrap h3 {
+      font-size: 11pt;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .ex-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .ex-prescription {
+      text-align: right;
+      font-size: 7.8pt;
+      color: var(--ink-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .ex-prescription strong {
+      display: block;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 9pt;
+      color: var(--ink);
+    }
+
+    .ex-cols {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .col-box {
+      padding: 6px 8px;
+      border-radius: 7px;
+    }
+
+    .col-steps {
+      background: var(--surface-muted);
+      border: 1px solid #e3ebe4;
+    }
+
+    .col-mind {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+    }
+
+    .col-label {
+      font-size: 7.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .col-steps .col-label { color: var(--accent-dark); }
+    .col-mind .col-label { color: var(--amber); }
+
+    .ex-steps {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 8pt;
+      color: var(--ink-secondary);
+      line-height: 1.38;
+    }
+
+    .ex-steps li, .ex-mind li {
+      margin-bottom: 2.5px;
+    }
+
+    .ex-mind {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 8pt;
+      color: #4f2f08;
+      line-height: 1.38;
+    }
+
+    .ex-video-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--violet-bg);
+      border: 1px solid #dccafd;
+      font-size: 7.8pt;
+    }
+
+    .ex-video-info {
+      color: #3a1a7a;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ex-video-info strong {
+      color: var(--violet);
+    }
+
+    .ex-video-link {
+      font-weight: 800;
+      color: var(--violet);
+      white-space: nowrap;
+      text-decoration: underline;
+    }
+
+    .print-footer {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px solid var(--border);
+      font-size: 7.6pt;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .loading-note {
+      padding: 40px;
+      text-align: center;
+      font-size: 12pt;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"><p class="loading-note">Generating Kinetic Fitness Guide…</p></div>
+
+  <script type="module">
+    import { EXERCISES, DEFAULT_TEMPLATES, getExerciseById } from './js/data.js';
+
+    const esc = (s) => String(s ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+
+    const intensityClass = (style) => {
+      const v = String(style || '').toLowerCase();
+      if (v.includes('cardio')) return 'badge-coral';
+      if (v.includes('recovery')) return 'badge-cyan';
+      if (v.includes('hyper')) return 'badge-violet';
+      return 'badge-accent';
+    };
+
+    const muscleOrder = ['Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core', 'Cardio', 'Mobility'];
+
+    const coverHtml = `
+      <section class="cover">
+        <div>
+          <div class="cover-brand">
+            <span class="cover-mark">
+              <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+                <path d="M5 20L10.5 8L15 16L20.5 8L23 13" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <div class="cover-brand-name">Kinetic</div>
+              <div class="cover-brand-sub">Fitness &amp; Workout Studio</div>
+            </div>
+          </div>
+
+          <div class="cover-hero">
+            <div class="cover-eyebrow">Shareable Training Companion</div>
+            <h1 class="cover-title">Complete Workout<br/>&amp; <span>Exercise Guide</span></h1>
+            <p class="cover-lead">
+              A clean, local-first fitness studio designed for consistent strength, conditioning, and mobility training.
+              Includes all 5 structured programs, 25 exercise form breakdowns, safety checklists, and clickable tutorial video links.
+            </p>
+          </div>
+
+          <div class="cover-stats">
+            <div class="cover-stat">
+              <strong>5</strong>
+              <span>Workout Plans</span>
+            </div>
+            <div class="cover-stat">
+              <strong>25</strong>
+              <span>Exercises</span>
+            </div>
+            <div class="cover-stat">
+              <strong>25</strong>
+              <span>Video Tutorials</span>
+            </div>
+            <div class="cover-stat">
+              <strong>100%</strong>
+              <span>Local &amp; Private</span>
+            </div>
+          </div>
+
+          <div class="cover-features">
+            <div class="cover-feat">
+              <h3>Today Dashboard &amp; Hydration</h3>
+              <p>Track daily active minutes, calories burned, weekly workout targets, streak days, and daily water intake with quick-add controls.</p>
+            </div>
+            <div class="cover-feat">
+              <h3>Live Workout Session Runner</h3>
+              <p>Real-time elapsed clock, auto-starting rest countdown timer with subtle audio chimes, set/rep/weight logging (kg/lb), and PR tracking.</p>
+            </div>
+            <div class="cover-feat">
+              <h3>Video &amp; Form Library</h3>
+              <p>Filter 25 exercises by muscle group or equipment. Every movement includes step-by-step execution cues, mistakes to avoid, and video tutorials.</p>
+            </div>
+            <div class="cover-feat">
+              <h3>Progress Analytics &amp; Check-Ins</h3>
+              <p>12-week consistency heatmap, muscle split bars, session volume trends, body weight tracker, full history log, and JSON backup/restore.</p>
+            </div>
+          </div>
+
+          <div class="cover-toc">
+            <div>
+              <strong>Inside This PDF</strong>
+              <p>Page 2: 5 Pre-Built Workout Templates &amp; Smart Training Checklist &nbsp;•&nbsp; Pages 3+: All 25 Exercises by Muscle Group with Step-by-Step Guidelines, Things to Keep in Mind &amp; Clickable YouTube Links.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-footer">
+          <span>Kinetic Fitness Studio &nbsp;•&nbsp; Dark &amp; Light Modes &nbsp;•&nbsp; Mobile &amp; Desktop Ready</span>
+          <span>Click any video link in the guide to watch on YouTube</span>
+        </div>
+      </section>
+    `;
+
+    const templatesHtml = `
+      <section>
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Structured Programs</div>
+            <h1 class="section-title">Pre-Built Workout Templates</h1>
+          </div>
+          <div class="section-meta">${DEFAULT_TEMPLATES.length} Ready-to-Start Routines</div>
+        </div>
+
+        <p style="font-size:8.8pt; color:var(--ink-secondary); margin-bottom:12px;">
+          Rotate through these templates across the week based on your schedule and recovery. Beginners can start with 2–3 sessions per week; intermediate lifters can aim for 4–5 sessions combining Strength, Conditioning, and Mobility.
+        </p>
+
+        <div class="template-grid">
+          ${DEFAULT_TEMPLATES.map((tpl, idx) => `
+            <article class="tpl-card ${idx === DEFAULT_TEMPLATES.length - 1 ? 'wide' : ''}">
+              <div class="tpl-top">
+                <h3>${esc(tpl.name)}</h3>
+                <span class="badge ${intensityClass(tpl.intensity)}">${esc(tpl.intensity)}</span>
+              </div>
+              <div class="tpl-focus">${esc(tpl.focus)} &nbsp;•&nbsp; ~${tpl.durationMin} min &nbsp;•&nbsp; ${tpl.exercises.length} exercises</div>
+              <table class="tpl-table">
+                <tbody>
+                  ${tpl.exercises.map((item) => {
+                    const ex = getExerciseById(item.exerciseId);
+                    const wt = item.weightKg > 0 ? `${item.weightKg} kg` : 'BW';
+                    return `
+                      <tr>
+                        <td>${esc(ex?.name || item.exerciseId)}</td>
+                        <td>${item.sets} × ${item.reps} &nbsp;(${wt})</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </article>
+          `).join('')}
+        </div>
+
+        <div class="section-header" style="margin-top:12px;">
+          <div>
+            <div class="section-eyebrow">Quick Reference</div>
+            <h2 class="section-title" style="font-size:14pt;">Smart Training, Safety &amp; Recovery Checklist</h2>
+          </div>
+        </div>
+
+        <div class="ref-grid">
+          <div class="ref-box">
+            <h4>Before You Start</h4>
+            <ul>
+              <li>Warm up for 5–8 minutes with light cardio and dynamic joint circles.</li>
+              <li>Do 1–2 lighter ramp-up sets for heavy compound lifts.</li>
+              <li>Adjust bench angles, safeties, and cable heights before loading weight.</li>
+            </ul>
+          </div>
+          <div class="ref-box">
+            <h4>Rest Timer Guidelines</h4>
+            <ul>
+              <li><strong>Heavy compounds:</strong> 90–180 s</li>
+              <li><strong>Hypertrophy / accessories:</strong> 60–90 s</li>
+              <li><strong>Conditioning / HIIT:</strong> 30–60 s</li>
+              <li><strong>Mobility &amp; recovery:</strong> unhurried breathing</li>
+            </ul>
+          </div>
+          <div class="ref-box">
+            <h4>Progressive Overload</h4>
+            <ul>
+              <li>Keep clean form first — never trade posture for extra weight.</li>
+              <li>Once you hit all target reps cleanly, add 1–2 reps or 2.5 kg next time.</li>
+              <li>Log RPE (1–10), notes, and body weight check-ins weekly.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ref-grid" style="margin-top:9px;">
+          <div class="ref-box">
+            <h4>Breathing Rule</h4>
+            <p>Inhale and brace your core before lowering or loading. Exhale steadily through the effort phase — avoid holding your breath through high-rep sets.</p>
+          </div>
+          <div class="ref-box">
+            <h4>Hydration Target</h4>
+            <p>Default goal is <strong>2.75 L/day</strong> (adjustable in Settings). Drink ~250–500 ml within an hour before training and sip consistently between sets.</p>
+          </div>
+          <div class="ref-box">
+            <h4>Pain vs. Effort</h4>
+            <p>Muscle burn and fatigue are normal. Stop immediately for sharp joint pain, pinching, numbness, or loss of spinal control.</p>
+          </div>
+        </div>
+
+        <div class="print-footer">
+          <span><strong>Kinetic Fitness Studio</strong> — Workout Programs &amp; Reference</span>
+          <span>Sample Weekly Split: Mon Push • Tue HIIT • Wed Pull • Thu Rest/Mobility • Fri Legs &amp; Core</span>
+        </div>
+      </section>
+    `;
+
+    const groupedHtml = muscleOrder.map((muscle) => {
+      const items = EXERCISES.filter((e) => e.muscle === muscle);
+      if (!items.length) return '';
+      return `
+        <div class="muscle-group">
+          <div class="muscle-heading">
+            <h2>${esc(muscle)}</h2>
+            <span>${items.length} ${items.length === 1 ? 'Exercise' : 'Exercises'}</span>
+          </div>
+          ${items.map((ex) => {
+            const url = `https://www.youtube.com/watch?v=${encodeURIComponent(ex.video.videoId)}`;
+            const rxWeight = ex.defaultWeightKg > 0 ? `${ex.defaultWeightKg} kg` : 'Bodyweight';
+            return `
+              <article class="ex-card">
+                <div class="ex-head">
+                  <div class="ex-title-wrap">
+                    <h3>${esc(ex.name)}</h3>
+                    <div class="ex-badges">
+                      <span class="badge badge-accent">${esc(ex.muscle)}</span>
+                      <span class="badge">${esc(ex.equipment)}</span>
+                      <span class="badge">${esc(ex.difficulty)}</span>
+                      ${ex.secondary.map((sec) => `<span class="badge">+ ${esc(sec)}</span>`).join('')}
+                    </div>
+                  </div>
+                  <div class="ex-prescription">
+                    <strong>${ex.defaultSets} sets × ${ex.defaultReps}</strong>
+                    <span>Start: ${rxWeight}</span>
+                  </div>
+                </div>
+
+                <div class="ex-cols">
+                  <div class="col-box col-steps">
+                    <span class="col-label">How to Do It (Step-by-Step)</span>
+                    <ol class="ex-steps">
+                      ${ex.cues.map((c) => `<li>${esc(c)}</li>`).join('')}
+                    </ol>
+                  </div>
+                  <div class="col-box col-mind">
+                    <span class="col-label">Things to Keep in Mind</span>
+                    <ul class="ex-mind">
+                      ${ex.keepInMind.map((k) => `<li>${esc(k)}</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="ex-video-row">
+                  <div class="ex-video-info">
+                    <strong>▶ Video Tutorial:</strong> ${esc(ex.video.title)} &nbsp;·&nbsp; ${esc(ex.video.channel)}
+                  </div>
+                  <a class="ex-video-link" href="${url}">Watch on YouTube ↗</a>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }).join('');
+
+    const exercisesSectionHtml = `
+      <section class="page-break">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Complete Movement Library</div>
+            <h1 class="section-title">Exercise Guides &amp; Video Tutorials</h1>
+          </div>
+          <div class="section-meta">${EXERCISES.length} Movements · Clickable Links</div>
+        </div>
+        ${groupedHtml}
+        <div class="print-footer">
+          <span><strong>Kinetic Fitness Studio</strong> — Complete 25-Exercise Guide</span>
+          <span>All data stays locally in your browser inside Kinetic</span>
+        </div>
+      </section>
+    `;
+
+    document.getElementById('root').innerHTML = coverHtml + templatesHtml + exercisesSectionHtml;
+    window.__GUIDE_READY__ = true;
+  </script>
+</body>
+</html>
