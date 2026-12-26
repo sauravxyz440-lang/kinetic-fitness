@@ -769,6 +769,60 @@ function buildSeedSets(repsArr, weightKg) {
   return repsArr.map((reps) => ({ reps, weightKg, done: true }));
 }
 
+export const GOAL_PRESETS = [
+  {
+    id: 'strength',
+    label: 'Build Strength',
+    desc: 'Heavy lifts & progressive overload',
+    goals: { weeklyWorkouts: 4, dailyMinutes: 50, dailyCalories: 420, dailyWaterMl: 3000 },
+  },
+  {
+    id: 'fat-loss',
+    label: 'Lose Fat',
+    desc: 'High consistency & calorie burn',
+    goals: { weeklyWorkouts: 5, dailyMinutes: 45, dailyCalories: 500, dailyWaterMl: 3000 },
+  },
+  {
+    id: 'fitness',
+    label: 'Stay Fit',
+    desc: 'Balanced strength & cardio',
+    goals: { weeklyWorkouts: 4, dailyMinutes: 40, dailyCalories: 380, dailyWaterMl: 2750 },
+  },
+  {
+    id: 'mobility',
+    label: 'Mobility & Core',
+    desc: 'Joint health, posture & recovery',
+    goals: { weeklyWorkouts: 5, dailyMinutes: 30, dailyCalories: 260, dailyWaterMl: 2500 },
+  },
+];
+
+export const ACCENT_PRESETS = [
+  { id: 'lime', label: 'Lime', dark: '#a3e635', light: '#3f7d12' },
+  { id: 'cyan', label: 'Cyan', dark: '#22d3ee', light: '#0e7490' },
+  { id: 'coral', label: 'Coral', dark: '#fb7185', light: '#be123c' },
+  { id: 'violet', label: 'Violet', dark: '#a78bfa', light: '#6d28d9' },
+];
+
+export function createFreshState(profileOverrides = {}) {
+  const base = createSeedState();
+  return {
+    version: 1,
+    profile: {
+      ...base.profile,
+      ...profileOverrides,
+      goals: {
+        ...base.profile.goals,
+        ...(profileOverrides.goals || {}),
+      },
+    },
+    hydration: { [isoDate()]: 0 },
+    templates: structuredClone(DEFAULT_TEMPLATES),
+    history: [],
+    bodyMetrics: [],
+    activeWorkout: null,
+  };
+}
+
 export function createSeedState() {
   const history = [
     {
@@ -997,7 +1051,12 @@ export function createSeedState() {
   return {
     version: 1,
     profile: {
-      name: 'Arvind',
+      name: '',
+      email: '',
+      goal: 'strength',
+      experience: 'Intermediate',
+      accent: 'lime',
+      onboarded: false,
       unit: 'kg',
       theme: 'dark',
       soundEnabled: true,
