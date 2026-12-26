@@ -577,7 +577,7 @@
   <div id="root"><p class="loading-note">Generating Kinetic Fitness Guide…</p></div>
 
   <script type="module">
-    import { EXERCISES, DEFAULT_TEMPLATES, getExerciseById } from './data.js?v=2';
+    import { EXERCISES, DEFAULT_TEMPLATES, getExerciseById } from './data.js?v=4';
 
     const esc = (s) => String(s ?? '')
       .replaceAll('&', '&amp;')
@@ -616,7 +616,7 @@
             <h1 class="cover-title">Complete Workout<br/>&amp; <span>Exercise Guide</span></h1>
             <p class="cover-lead">
               A clean, local-first fitness studio designed for consistent strength, conditioning, and mobility training.
-              Includes all 5 structured programs, 25 exercise form breakdowns, safety checklists, and clickable tutorial video links.
+              Includes all 5 structured programs, 25 exercise form breakdowns, safety checklists, and interactive 360° 3D exercise models.
             </p>
           </div>
 
@@ -631,7 +631,7 @@
             </div>
             <div class="cover-stat">
               <strong>25</strong>
-              <span>Video Tutorials</span>
+              <span>3D Models</span>
             </div>
             <div class="cover-stat">
               <strong>100%</strong>
@@ -649,8 +649,8 @@
               <p>Real-time elapsed clock, auto-starting rest countdown timer with subtle audio chimes, set/rep/weight logging (kg/lb), and PR tracking.</p>
             </div>
             <div class="cover-feat">
-              <h3>Video &amp; Form Library</h3>
-              <p>Filter 25 exercises by muscle group or equipment. Every movement includes step-by-step execution cues, mistakes to avoid, and video tutorials.</p>
+              <h3>3D Form &amp; Guide Library</h3>
+              <p>Filter 25 exercises by muscle group or equipment. Every movement includes an interactive 360° 3D model, step-by-step cues, and mistakes to avoid.</p>
             </div>
             <div class="cover-feat">
               <h3>Progress Analytics &amp; Check-Ins</h3>
@@ -661,14 +661,14 @@
           <div class="cover-toc">
             <div>
               <strong>Inside This PDF</strong>
-              <p>Page 2: 5 Pre-Built Workout Templates &amp; Smart Training Checklist &nbsp;•&nbsp; Pages 3+: All 25 Exercises by Muscle Group with Step-by-Step Guidelines, Things to Keep in Mind &amp; Clickable YouTube Links.</p>
+              <p>Page 2: 5 Pre-Built Workout Templates &amp; Smart Training Checklist &nbsp;•&nbsp; Pages 3+: All 25 Exercises by Muscle Group with Step-by-Step Guidelines, Things to Keep in Mind &amp; Interactive 3D Models in Kinetic.</p>
             </div>
           </div>
         </div>
 
         <div class="cover-footer">
           <span>Kinetic Fitness Studio &nbsp;•&nbsp; Dark &amp; Light Modes &nbsp;•&nbsp; Mobile &amp; Desktop Ready</span>
-          <span>Click any video link in the guide to watch on YouTube</span>
+          <span>Open any exercise inside Kinetic to rotate its live 3D model</span>
         </div>
       </section>
     `;
@@ -780,7 +780,6 @@
             <span>${items.length} ${items.length === 1 ? 'Exercise' : 'Exercises'}</span>
           </div>
           ${items.map((ex) => {
-            const url = `https://www.youtube.com/watch?v=${encodeURIComponent(ex.video.videoId)}`;
             const rxWeight = ex.defaultWeightKg > 0 ? `${ex.defaultWeightKg} kg` : 'Bodyweight';
             return `
               <article class="ex-card">
@@ -817,9 +816,9 @@
 
                 <div class="ex-video-row">
                   <div class="ex-video-info">
-                    <strong>▶ Video Tutorial:</strong> ${esc(ex.video.title)} &nbsp;·&nbsp; ${esc(ex.video.channel)}
+                    <strong>3D Model:</strong> Interactive 360° animated demonstration available inside the Kinetic app
                   </div>
-                  <a class="ex-video-link" href="${url}">Watch on YouTube ↗</a>
+                  <a class="ex-video-link" href="./index.html">Open in Kinetic ↗</a>
                 </div>
               </article>
             `;
@@ -833,7 +832,7 @@
         <div class="section-header">
           <div>
             <div class="section-eyebrow">Complete Movement Library</div>
-            <h1 class="section-title">Exercise Guides &amp; Video Tutorials</h1>
+            <h1 class="section-title">Exercise Guides &amp; 3D Form Models</h1>
           </div>
           <div class="section-meta">${EXERCISES.length} Movements · Clickable Links</div>
         </div>
