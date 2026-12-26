@@ -8,7 +8,7 @@ import {
   ACCENT_PRESETS,
   getExerciseById,
   isoDate,
-} from './data.js?v=2';
+} from './data.js?v=3';
 import {
   getState,
   updateState,
@@ -30,9 +30,9 @@ import {
   getExercisePR,
   getMuscleBreakdown,
   addHydration,
-} from './store.js?v=2';
-import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=2';
-import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=2';
+} from './store.js?v=3';
+import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=3';
+import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=3';
 
 // UI transient state
 let currentRoute = 'dashboard';
@@ -186,14 +186,33 @@ function syncChrome() {
   const st = getState();
   applyTheme(st.profile.theme);
 
-  const name = st.profile.name?.trim() || 'Your Name';
+  const name = st.profile.name?.trim() || 'Guest';
+  const hasProfile = Boolean(st.profile.name?.trim());
   const nameEl = document.getElementById('profile-name');
   const avatarEl = document.getElementById('profile-avatar');
   const streakEl = document.getElementById('profile-streak');
   if (nameEl) nameEl.textContent = name;
-  if (avatarEl) avatarEl.textContent = st.profile.name?.trim() ? st.profile.name.trim().charAt(0).toUpperCase() : 'K';
+  if (avatarEl) avatarEl.textContent = hasProfile ? st.profile.name.trim().charAt(0).toUpperCase() : 'K';
   const streak = getStreakDays();
-  if (streakEl) streakEl.textContent = `${streak} day${streak === 1 ? '' : 's'} streak`;
+  if (streakEl) streakEl.textContent = hasProfile ? `${streak} day${streak === 1 ? '' : 's'} streak` : 'Tap to sign up';
+
+  // Keep Sign Up button prominent for guests, subtle once signed up
+  const sbSignup = document.getElementById('btn-sidebar-signup');
+  if (sbSignup) {
+    if (hasProfile) {
+      sbSignup.className = 'sidebar-signup-subtle';
+      sbSignup.textContent = '+ New Profile';
+      sbSignup.setAttribute('aria-label', 'Create a new profile');
+    } else {
+      sbSignup.className = 'btn btn-primary btn-sm';
+      sbSignup.textContent = 'Sign Up Free';
+      sbSignup.setAttribute('aria-label', 'Sign up free and customize your app');
+    }
+  }
+  const mobSignup = document.getElementById('btn-mobile-signup');
+  if (mobSignup) {
+    mobSignup.hidden = hasProfile;
+  }
 
   // Update nav active states
   document.querySelectorAll('[data-route]').forEach((btn) => {
@@ -1157,6 +1176,28 @@ function renderDashboard() {
   const recent = st.history.slice(0, 4);
 
   const goalPreset = GOAL_PRESETS.find((g) => g.id === st.profile.goal) || GOAL_PRESETS[0];
+  const isGuest = !st.profile.name?.trim();
+  const signUpBannerHtml = isGuest
+    ? `
+    <section class="signup-banner" aria-label="Sign up and personalize Kinetic">
+      <div class="signup-banner-copy">
+        <span class="privacy-pill">Free · No Password Needed · Private on Your Device</span>
+        <h2>Sign up in 20 seconds &amp; make Kinetic yours</h2>
+        <p>Add your name, pick your fitness goal, choose your favorite theme color, and start fresh with your own workout log.</p>
+        <div class="signup-trust-row">
+          <span class="badge">✓ 25 Video Guides</span>
+          <span class="badge">✓ 4 Color Themes</span>
+          <span class="badge">✓ 5 Workout Plans</span>
+          <span class="badge">✓ Custom Targets</span>
+        </div>
+      </div>
+      <div class="signup-banner-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="dash-signup-cta">Sign Up Free →</button>
+        <button type="button" class="btn btn-ghost" id="dash-guest-dismiss">Keep browsing as Guest</button>
+      </div>
+    </section>
+  `
+    : '';
 
   mainEl.innerHTML = `
     <div class="page-header">
@@ -1168,6 +1209,7 @@ function renderDashboard() {
         </p>
       </div>
       <div class="header-actions">
+        ${isGuest ? `<button type="button" class="btn btn-secondary btn-lg" id="dash-signup-header">Sign Up</button>` : ''}
         ${
           st.activeWorkout
             ? `<button type="button" class="btn btn-primary btn-lg" id="dash-resume-btn">Resume Active Workout</button>`
@@ -1176,6 +1218,8 @@ function renderDashboard() {
         <button type="button" class="btn btn-secondary btn-lg" id="dash-blank-btn">+ Blank Session</button>
       </div>
     </div>
+
+    ${signUpBannerHtml}
 
     <div class="dashboard-top-grid">
       <section class="card hero-card" aria-labelledby="rings-heading">
@@ -1319,6 +1363,12 @@ function renderDashboard() {
   `;
 
   // Wire Dashboard handlers
+  document.getElementById('dash-signup-cta')?.addEventListener('click', openWelcomeModal);
+  document.getElementById('dash-signup-header')?.addEventListener('click', openWelcomeModal);
+  document.getElementById('dash-guest-dismiss')?.addEventListener('click', (e) => {
+    e.target.closest('.signup-banner')?.remove();
+    showToast('Browsing as Guest — tap "Sign Up Free" anytime!');
+  });
   document.getElementById('dash-start-suggested')?.addEventListener('click', () => {
     if (suggested) startWorkoutFromTemplate(suggested);
     else startBlankWorkout();
@@ -1981,7 +2031,12 @@ document.getElementById('btn-theme-toggle')?.addEventListener('click', toggleThe
 document.getElementById('btn-mobile-theme')?.addEventListener('click', toggleTheme);
 document.getElementById('btn-open-settings')?.addEventListener('click', openSettingsModal);
 document.getElementById('btn-mobile-settings')?.addEventListener('click', openSettingsModal);
-document.getElementById('sidebar-profile')?.addEventListener('click', openSettingsModal);
+document.getElementById('btn-sidebar-signup')?.addEventListener('click', openWelcomeModal);
+document.getElementById('btn-mobile-signup')?.addEventListener('click', openWelcomeModal);
+document.getElementById('sidebar-profile')?.addEventListener('click', () => {
+  if (!getState().profile.name?.trim()) openWelcomeModal();
+  else openSettingsModal();
+});
 document.getElementById('btn-resume-workout')?.addEventListener('click', () => navigate('workouts'));
 
 subscribe(() => {
@@ -2017,7 +2072,7 @@ function openWelcomeModal() {
         ${
           isStep1
             ? `
-          <p class="text-sm muted">Sign up locally — your profile and workouts stay 100% private on your own device.</p>
+          <span class="privacy-pill">Free · No password required · Saved on your device</span>
           <div class="form-grid">
             <div class="field">
               <label for="su-name">Full Name *</label>
@@ -2052,23 +2107,23 @@ function openWelcomeModal() {
           <p class="text-sm muted">Preview your theme and accent color live — you can change any of these anytime in Settings.</p>
           <div class="field">
             <label>Accent Color</label>
-            <div class="swatch-row">
-              ${ACCENT_PRESETS.map(
-                (a) => `
-                <button type="button" class="swatch-btn ${draft.accent === a.id ? 'active' : ''}" data-su-accent="${a.id}">
+          <div class="swatch-row">
+            ${ACCENT_PRESETS.map(
+              (a) => `
+                <button type="button" class="swatch-btn ${draft.accent === a.id ? 'active' : ''}" aria-pressed="${draft.accent === a.id}" data-su-accent="${a.id}">
                   <span class="swatch-dot" style="background:${draft.theme === 'light' ? a.light : a.dark};"></span>
                   <span>${a.label}</span>
                 </button>
               `,
-              ).join('')}
-            </div>
+            ).join('')}
+          </div>
           </div>
           <div class="form-grid">
             <div class="field">
               <label>Appearance</label>
               <div class="segmented">
-                <button type="button" class="${draft.theme === 'dark' ? 'active' : ''}" data-su-theme="dark">Dark</button>
-                <button type="button" class="${draft.theme === 'light' ? 'active' : ''}" data-su-theme="light">Light</button>
+                <button type="button" class="${draft.theme === 'dark' ? 'active' : ''}" aria-pressed="${draft.theme === 'dark'}" data-su-theme="dark">Dark</button>
+                <button type="button" class="${draft.theme === 'light' ? 'active' : ''}" aria-pressed="${draft.theme === 'light'}" data-su-theme="light">Light</button>
               </div>
             </div>
             <div class="field">
@@ -2149,14 +2204,20 @@ function openWelcomeModal() {
           body.querySelectorAll('[data-su-accent]').forEach((btn) => {
             btn.addEventListener('click', () => {
               draft.accent = btn.dataset.suAccent;
-              body.querySelectorAll('[data-su-accent]').forEach((b) => b.classList.toggle('active', b === btn));
+              body.querySelectorAll('[data-su-accent]').forEach((b) => {
+                b.classList.toggle('active', b === btn);
+                b.setAttribute('aria-pressed', String(b === btn));
+              });
               applyTheme(draft.theme, draft.accent);
             });
           });
           body.querySelectorAll('[data-su-theme]').forEach((btn) => {
             btn.addEventListener('click', () => {
               draft.theme = btn.dataset.suTheme;
-              body.querySelectorAll('[data-su-theme]').forEach((b) => b.classList.toggle('active', b === btn));
+              body.querySelectorAll('[data-su-theme]').forEach((b) => {
+                b.classList.toggle('active', b === btn);
+                b.setAttribute('aria-pressed', String(b === btn));
+              });
               applyTheme(draft.theme, draft.accent);
             });
           });
@@ -2203,10 +2264,7 @@ function openWelcomeModal() {
   renderStep();
 }
 
-// Boot
+// Boot — friendly landing page with prominent Sign Up Free button (no jarring auto-popup)
 syncChrome();
 render();
 if (getState().activeWorkout) ensureElapsedTimer();
-if (!getState().profile.onboarded && !getState().profile.name?.trim()) {
-  openWelcomeModal();
-}
