@@ -1,6 +1,6 @@
 // Local-first reactive store backed by localStorage
 
-import { createSeedState, getExerciseById, isoDate } from './data.js';
+import { createSeedState, createFreshState, getExerciseById, isoDate } from './data.js?v=2';
 
 const STORAGE_KEY = 'kinetic_fitness_state_v1';
 const KG_TO_LB = 2.20462;
@@ -62,6 +62,26 @@ export function updateState(mutator) {
 
 export function resetDemoData() {
   state = createSeedState();
+  notify();
+}
+
+export function completeSignUp(profileUpdates, { startFresh = false } = {}) {
+  if (startFresh) {
+    state = createFreshState({ ...profileUpdates, onboarded: true });
+  } else {
+    state = {
+      ...state,
+      profile: {
+        ...state.profile,
+        ...profileUpdates,
+        onboarded: true,
+        goals: {
+          ...state.profile.goals,
+          ...(profileUpdates.goals || {}),
+        },
+      },
+    };
+  }
   notify();
 }
 
