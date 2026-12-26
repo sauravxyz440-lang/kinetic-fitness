@@ -4,14 +4,17 @@ import {
   EXERCISES,
   MUSCLE_GROUPS,
   EQUIPMENT_TYPES,
+  GOAL_PRESETS,
+  ACCENT_PRESETS,
   getExerciseById,
   isoDate,
-} from './data.js';
+} from './data.js?v=2';
 import {
   getState,
   updateState,
   subscribe,
   resetDemoData,
+  completeSignUp,
   replaceState,
   displayWeight,
   inputToKg,
@@ -27,9 +30,9 @@ import {
   getExercisePR,
   getMuscleBreakdown,
   addHydration,
-} from './store.js';
-import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js';
-import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js';
+} from './store.js?v=2';
+import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=2';
+import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=2';
 
 // UI transient state
 let currentRoute = 'dashboard';
@@ -131,6 +134,8 @@ function closeModal() {
   modalBackdrop.hidden = true;
   modalBodyEl.innerHTML = '';
   modalFooterEl.innerHTML = '';
+  const st = getState();
+  applyTheme(st.profile.theme, st.profile.accent);
   if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
     lastFocusedBeforeModal.focus();
   }
@@ -162,9 +167,11 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Theme & Chrome Sync
-function applyTheme(theme) {
+function applyTheme(theme, accent = getState().profile.accent) {
   const resolved = theme === 'light' ? 'light' : 'dark';
+  const resolvedAccent = ACCENT_PRESETS.some((a) => a.id === accent) ? accent : 'lime';
   document.documentElement.setAttribute('data-theme', resolved);
+  document.documentElement.setAttribute('data-accent', resolvedAccent);
   const label = document.getElementById('theme-label');
   if (label) label.textContent = resolved === 'dark' ? 'Light mode' : 'Dark mode';
 }
@@ -179,12 +186,12 @@ function syncChrome() {
   const st = getState();
   applyTheme(st.profile.theme);
 
-  const name = st.profile.name || 'Athlete';
+  const name = st.profile.name?.trim() || 'Your Name';
   const nameEl = document.getElementById('profile-name');
   const avatarEl = document.getElementById('profile-avatar');
   const streakEl = document.getElementById('profile-streak');
   if (nameEl) nameEl.textContent = name;
-  if (avatarEl) avatarEl.textContent = name.charAt(0).toUpperCase();
+  if (avatarEl) avatarEl.textContent = st.profile.name?.trim() ? st.profile.name.trim().charAt(0).toUpperCase() : 'K';
   const streak = getStreakDays();
   if (streakEl) streakEl.textContent = `${streak} day${streak === 1 ? '' : 's'} streak`;
 
@@ -922,12 +929,46 @@ function openBodyMetricModal() {
 function openSettingsModal() {
   const { profile } = getState();
   openModal({
-    title: 'Profile & Settings',
+    title: 'Profile & App Customization',
     bodyHtml: `
       <div class="form-grid">
         <div class="field">
-          <label for="set-name">Display Name</label>
-          <input id="set-name" class="input" type="text" value="${escapeHtml(profile.name)}" />
+          <label for="set-name">Your Name</label>
+          <input id="set-name" class="input" type="text" value="${escapeHtml(profile.name)}" placeholder="Enter your name" />
+        </div>
+        <div class="field">
+          <label for="set-email">Email (optional, local only)</label>
+          <input id="set-email" class="input" type="email" value="${escapeHtml(profile.email || '')}" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="set-goal">Primary Goal</label>
+          <select id="set-goal" class="select" style="width:100%;">
+            ${GOAL_PRESETS.map((g) => `<option value="${g.id}" ${profile.goal === g.id ? 'selected' : ''}>${escapeHtml(g.label)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label for="set-exp">Experience Level</label>
+          <select id="set-exp" class="select" style="width:100%;">
+            ${['Beginner', 'Intermediate', 'Advanced'].map((lvl) => `<option value="${lvl}" ${profile.experience === lvl ? 'selected' : ''}>${lvl}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field full">
+          <label>Accent Color</label>
+          <div class="swatch-row" id="set-accent-row">
+            ${ACCENT_PRESETS.map((a) => `
+              <button type="button" class="swatch-btn ${profile.accent === a.id ? 'active' : ''}" data-set-accent="${a.id}">
+                <span class="swatch-dot" style="background:${profile.theme === 'light' ? a.light : a.dark};"></span>
+                <span>${a.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="field">
+          <label>Appearance</label>
+          <div class="segmented" id="set-theme-seg">
+            <button type="button" class="${profile.theme === 'dark' ? 'active' : ''}" data-set-theme="dark">Dark</button>
+            <button type="button" class="${profile.theme === 'light' ? 'active' : ''}" data-set-theme="light">Light</button>
+          </div>
         </div>
         <div class="field">
           <label for="set-unit">Weight Unit</label>
@@ -972,6 +1013,7 @@ function openSettingsModal() {
         <input id="set-autorest" type="checkbox" ${profile.autoRestTimer ? 'checked' : ''} aria-label="Auto-start rest timer" />
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:6px; border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-switch-profile">New Client Sign-Up</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">Export JSON Backup</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-import-json">Import Backup</button>
         <button type="button" class="btn btn-danger btn-sm" id="btn-reset-demo">Reset Demo Data</button>
@@ -982,10 +1024,35 @@ function openSettingsModal() {
       <button type="button" class="btn btn-primary" id="set-save">Save Changes</button>
     `,
     onMount: (body, footer) => {
-      footer.querySelector('[data-action="close-modal"]').addEventListener('click', closeModal);
+      let draftAccent = profile.accent || 'lime';
+      let draftTheme = profile.theme || 'dark';
+
+      body.querySelectorAll('[data-set-accent]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          draftAccent = btn.dataset.setAccent;
+          body.querySelectorAll('[data-set-accent]').forEach((b) => b.classList.toggle('active', b === btn));
+          applyTheme(draftTheme, draftAccent);
+        });
+      });
+      body.querySelectorAll('[data-set-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          draftTheme = btn.dataset.setTheme;
+          body.querySelectorAll('[data-set-theme]').forEach((b) => b.classList.toggle('active', b === btn));
+          applyTheme(draftTheme, draftAccent);
+        });
+      });
+      footer.querySelector('[data-action="close-modal"]').addEventListener('click', () => {
+        applyTheme(profile.theme, profile.accent);
+        closeModal();
+      });
       footer.querySelector('#set-save').addEventListener('click', () => {
         updateState((s) => {
-          s.profile.name = body.querySelector('#set-name').value.trim() || 'Athlete';
+          s.profile.name = body.querySelector('#set-name').value.trim();
+          s.profile.email = body.querySelector('#set-email').value.trim();
+          s.profile.goal = body.querySelector('#set-goal').value;
+          s.profile.experience = body.querySelector('#set-exp').value;
+          s.profile.accent = draftAccent;
+          s.profile.theme = draftTheme;
           s.profile.unit = body.querySelector('#set-unit').value;
           s.profile.goals.weeklyWorkouts = Math.max(1, Number(body.querySelector('#set-weekly').value) || 4);
           s.profile.goals.dailyMinutes = Math.max(10, Number(body.querySelector('#set-mins').value) || 45);
@@ -994,9 +1061,14 @@ function openSettingsModal() {
           s.profile.defaultRestSec = Math.max(15, Number(body.querySelector('#set-rest').value) || 90);
           s.profile.soundEnabled = body.querySelector('#set-sound').checked;
           s.profile.autoRestTimer = body.querySelector('#set-autorest').checked;
+          s.profile.onboarded = true;
         });
         closeModal();
-        showToast('Settings saved.');
+        showToast('Profile & preferences saved.');
+      });
+      body.querySelector('#btn-switch-profile').addEventListener('click', () => {
+        closeModal();
+        openWelcomeModal();
       });
       body.querySelector('#btn-export-json').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: 'application/json' });
@@ -1054,6 +1126,8 @@ function renderDashboard() {
   // Greeting
   const hr = new Date().getHours();
   const greeting = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  const displayName = st.profile.name?.trim();
+  const greetingHeading = displayName ? `${greeting}, ${escapeHtml(displayName)}` : greeting;
   const dateLabel = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
 
   // Last 7 days bar chart data
@@ -1082,12 +1156,16 @@ function renderDashboard() {
 
   const recent = st.history.slice(0, 4);
 
+  const goalPreset = GOAL_PRESETS.find((g) => g.id === st.profile.goal) || GOAL_PRESETS[0];
+
   mainEl.innerHTML = `
     <div class="page-header">
       <div class="page-header-copy">
         <span class="eyebrow">${escapeHtml(dateLabel)}</span>
-        <h1 class="page-title">${greeting}, ${escapeHtml(st.profile.name)}</h1>
-        <p class="page-subtitle">Stay consistent — ${weekWorkouts.length} of ${goals.weeklyWorkouts} weekly workouts logged.</p>
+        <h1 class="page-title">${greetingHeading}</h1>
+        <p class="page-subtitle">
+          ${escapeHtml(goalPreset.label)} · ${escapeHtml(st.profile.experience || 'Intermediate')} · ${weekWorkouts.length} of ${goals.weeklyWorkouts} weekly workouts logged.
+        </p>
       </div>
       <div class="header-actions">
         ${
@@ -1903,6 +1981,7 @@ document.getElementById('btn-theme-toggle')?.addEventListener('click', toggleThe
 document.getElementById('btn-mobile-theme')?.addEventListener('click', toggleTheme);
 document.getElementById('btn-open-settings')?.addEventListener('click', openSettingsModal);
 document.getElementById('btn-mobile-settings')?.addEventListener('click', openSettingsModal);
+document.getElementById('sidebar-profile')?.addEventListener('click', openSettingsModal);
 document.getElementById('btn-resume-workout')?.addEventListener('click', () => navigate('workouts'));
 
 subscribe(() => {
@@ -1911,7 +1990,223 @@ subscribe(() => {
   render();
 });
 
+function openWelcomeModal() {
+  const current = getState().profile;
+  const draft = {
+    step: 1,
+    name: current.name || '',
+    email: current.email || '',
+    goal: current.goal || 'strength',
+    experience: current.experience || 'Intermediate',
+    theme: current.theme || 'dark',
+    accent: current.accent || 'lime',
+    unit: current.unit || 'kg',
+    goals: { ...(GOAL_PRESETS.find((g) => g.id === (current.goal || 'strength'))?.goals || current.goals) },
+    startFresh: true,
+  };
+
+  const renderStep = () => {
+    const isStep1 = draft.step === 1;
+    openModal({
+      title: isStep1 ? 'Create Your Kinetic Profile' : 'Customize Your App',
+      bodyHtml: `
+        <div class="signup-stepper" role="tablist" aria-label="Sign-up progress">
+          <div class="step-pill ${isStep1 ? 'active' : 'done'}">${isStep1 ? '1' : '✓'} Profile &amp; Goal</div>
+          <div class="step-pill ${!isStep1 ? 'active' : ''}">2 Customize App</div>
+        </div>
+        ${
+          isStep1
+            ? `
+          <p class="text-sm muted">Sign up locally — your profile and workouts stay 100% private on your own device.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="su-name">Full Name *</label>
+              <input id="su-name" class="input" type="text" placeholder="e.g., Maya Patel" value="${escapeHtml(draft.name)}" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="su-email">Email (optional)</label>
+              <input id="su-email" class="input" type="email" placeholder="maya@example.com" value="${escapeHtml(draft.email)}" autocomplete="email" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Primary Fitness Goal</label>
+            <div class="option-grid">
+              ${GOAL_PRESETS.map(
+                (g) => `
+                <button type="button" class="option-card ${draft.goal === g.id ? 'active' : ''}" data-su-goal="${g.id}">
+                  <strong>${escapeHtml(g.label)}</strong>
+                  <span>${escapeHtml(g.desc)}</span>
+                </button>
+              `,
+              ).join('')}
+            </div>
+          </div>
+          <div class="field">
+            <label for="su-exp">Experience Level</label>
+            <select id="su-exp" class="select" style="width:100%;">
+              ${['Beginner', 'Intermediate', 'Advanced'].map((lvl) => `<option value="${lvl}" ${draft.experience === lvl ? 'selected' : ''}>${lvl}</option>`).join('')}
+            </select>
+          </div>
+        `
+            : `
+          <p class="text-sm muted">Preview your theme and accent color live — you can change any of these anytime in Settings.</p>
+          <div class="field">
+            <label>Accent Color</label>
+            <div class="swatch-row">
+              ${ACCENT_PRESETS.map(
+                (a) => `
+                <button type="button" class="swatch-btn ${draft.accent === a.id ? 'active' : ''}" data-su-accent="${a.id}">
+                  <span class="swatch-dot" style="background:${draft.theme === 'light' ? a.light : a.dark};"></span>
+                  <span>${a.label}</span>
+                </button>
+              `,
+              ).join('')}
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Appearance</label>
+              <div class="segmented">
+                <button type="button" class="${draft.theme === 'dark' ? 'active' : ''}" data-su-theme="dark">Dark</button>
+                <button type="button" class="${draft.theme === 'light' ? 'active' : ''}" data-su-theme="light">Light</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="su-unit">Weight Unit</label>
+              <select id="su-unit" class="select" style="width:100%;">
+                <option value="kg" ${draft.unit === 'kg' ? 'selected' : ''}>Kilograms (kg)</option>
+                <option value="lb" ${draft.unit === 'lb' ? 'selected' : ''}>Pounds (lb)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="su-weekly">Workouts / Week</label>
+              <input id="su-weekly" class="input" type="number" min="1" max="14" value="${draft.goals.weeklyWorkouts}" />
+            </div>
+            <div class="field">
+              <label for="su-mins">Daily Minutes</label>
+              <input id="su-mins" class="input" type="number" min="10" max="240" value="${draft.goals.dailyMinutes}" />
+            </div>
+            <div class="field full">
+              <label for="su-water">Daily Water Goal (ml)</label>
+              <input id="su-water" class="input" type="number" min="500" max="6000" step="250" value="${draft.goals.dailyWaterMl}" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Starting Data</label>
+            <div class="option-grid">
+              <button type="button" class="option-card ${draft.startFresh ? 'active' : ''}" data-su-data="fresh">
+                <strong>Start Fresh</strong>
+                <span>Clean blank log for your real workouts</span>
+              </button>
+              <button type="button" class="option-card ${!draft.startFresh ? 'active' : ''}" data-su-data="demo">
+                <strong>Load Sample History</strong>
+                <span>Preview charts with demo workouts</span>
+              </button>
+            </div>
+          </div>
+        `
+        }
+      `,
+      footerHtml: isStep1
+        ? `
+          <button type="button" class="btn btn-ghost" id="su-skip">Skip</button>
+          <button type="button" class="btn btn-primary" id="su-next">Next: Customize →</button>
+        `
+        : `
+          <button type="button" class="btn btn-ghost" id="su-back">← Back</button>
+          <button type="button" class="btn btn-primary" id="su-finish">Launch My App</button>
+        `,
+      onMount: (body, footer) => {
+        if (isStep1) {
+          body.querySelectorAll('[data-su-goal]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              draft.goal = btn.dataset.suGoal;
+              const preset = GOAL_PRESETS.find((g) => g.id === draft.goal);
+              if (preset) draft.goals = { ...preset.goals };
+              body.querySelectorAll('[data-su-goal]').forEach((b) => b.classList.toggle('active', b === btn));
+            });
+          });
+          footer.querySelector('#su-skip')?.addEventListener('click', () => {
+            updateState((s) => {
+              s.profile.onboarded = true;
+            });
+            closeModal();
+          });
+          footer.querySelector('#su-next')?.addEventListener('click', () => {
+            const nameVal = body.querySelector('#su-name').value.trim();
+            if (!nameVal) {
+              body.querySelector('#su-name').focus();
+              showToast('Please enter your name to create your profile.');
+              return;
+            }
+            draft.name = nameVal;
+            draft.email = body.querySelector('#su-email').value.trim();
+            draft.experience = body.querySelector('#su-exp').value;
+            draft.step = 2;
+            renderStep();
+          });
+        } else {
+          body.querySelectorAll('[data-su-accent]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              draft.accent = btn.dataset.suAccent;
+              body.querySelectorAll('[data-su-accent]').forEach((b) => b.classList.toggle('active', b === btn));
+              applyTheme(draft.theme, draft.accent);
+            });
+          });
+          body.querySelectorAll('[data-su-theme]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              draft.theme = btn.dataset.suTheme;
+              body.querySelectorAll('[data-su-theme]').forEach((b) => b.classList.toggle('active', b === btn));
+              applyTheme(draft.theme, draft.accent);
+            });
+          });
+          body.querySelectorAll('[data-su-data]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              draft.startFresh = btn.dataset.suData === 'fresh';
+              body.querySelectorAll('[data-su-data]').forEach((b) => b.classList.toggle('active', b === btn));
+            });
+          });
+          footer.querySelector('#su-back')?.addEventListener('click', () => {
+            draft.unit = body.querySelector('#su-unit').value;
+            draft.goals.weeklyWorkouts = Math.max(1, Number(body.querySelector('#su-weekly').value) || 4);
+            draft.goals.dailyMinutes = Math.max(10, Number(body.querySelector('#su-mins').value) || 45);
+            draft.goals.dailyWaterMl = Math.max(500, Number(body.querySelector('#su-water').value) || 2750);
+            draft.step = 1;
+            renderStep();
+          });
+          footer.querySelector('#su-finish')?.addEventListener('click', () => {
+            draft.unit = body.querySelector('#su-unit').value;
+            draft.goals.weeklyWorkouts = Math.max(1, Number(body.querySelector('#su-weekly').value) || 4);
+            draft.goals.dailyMinutes = Math.max(10, Number(body.querySelector('#su-mins').value) || 45);
+            draft.goals.dailyWaterMl = Math.max(500, Number(body.querySelector('#su-water').value) || 2750);
+            completeSignUp(
+              {
+                name: draft.name,
+                email: draft.email,
+                goal: draft.goal,
+                experience: draft.experience,
+                theme: draft.theme,
+                accent: draft.accent,
+                unit: draft.unit,
+                goals: draft.goals,
+              },
+              { startFresh: draft.startFresh },
+            );
+            closeModal();
+            showToast(`Welcome, ${draft.name}! Your Kinetic app is ready.`);
+          });
+        }
+      },
+    });
+  };
+
+  renderStep();
+}
+
 // Boot
 syncChrome();
 render();
 if (getState().activeWorkout) ensureElapsedTimer();
+if (!getState().profile.onboarded && !getState().profile.name?.trim()) {
+  openWelcomeModal();
+}
