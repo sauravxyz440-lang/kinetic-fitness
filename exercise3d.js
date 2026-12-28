@@ -1216,17 +1216,41 @@ export function mountExercise3D(container, exercise) {
       };
       ctx.save();
       ctx.font = '700 10.5px "Segoe UI", system-ui, sans-serif';
-      mw.callouts.slice(0, 3).forEach((c, idx) => {
+      const placed = [];
+      const items = mw.callouts.slice(0, 3).map((c, idx) => {
         const pt3 = anchorMap[c.part];
-        if (!pt3) return;
+        if (!pt3) return null;
         const p2 = cam.project(pt3);
-        if (!p2) return;
-        const side = idx % 2 === 0 ? 1 : -1;
-        const lx = Math.max(66, Math.min(width - 66, p2.x + side * (58 + (idx === 2 ? 14 : 0))));
-        const ly = Math.max(46, Math.min(height - 28, p2.y + (idx === 0 ? -18 : idx === 1 ? 4 : 26)));
-        const dotColor = c.tier === 'primary' ? colors.accent : c.tier === 'secondary' ? colors.secondary : colors.stabilizer;
+        if (!p2) return null;
+        const side = idx === 1 ? -1 : 1;
+        const tw = ctx.measureText(c.label).width;
+        const pw = tw + 18;
+        const ph = 21;
+        const halfW = pw / 2;
+        const offsetX = idx === 2 ? side * 86 : side * 74;
+        const lx = Math.max(halfW + 10, Math.min(width - halfW - 10, p2.x + offsetX));
+        const ly = Math.max(48, Math.min(height - 32, p2.y + (idx === 0 ? -24 : idx === 1 ? 0 : 28)));
+        return { c, p2, lx, ly, pw, ph, dotColor: c.tier === 'primary' ? colors.accent : c.tier === 'secondary' ? colors.secondary : colors.stabilizer };
+      }).filter(Boolean);
 
-        // Leader line
+      // Push any overlapping label pills apart vertically
+      items.sort((a, b) => a.ly - b.ly);
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          const a = items[i];
+          const b = items[j];
+          const dx = Math.abs(a.lx - b.lx);
+          const minDx = (a.pw + b.pw) / 2 + 8;
+          const dy = Math.abs(a.ly - b.ly);
+          const minDy = (a.ph + b.ph) / 2 + 6;
+          if (dx < minDx && dy < minDy) {
+            b.ly = Math.min(height - 32, a.ly + minDy);
+          }
+        }
+      }
+
+      for (const item of items) {
+        const { c, p2, lx, ly, pw, ph, dotColor } = item;
         ctx.strokeStyle = rgbStr(dotColor, 0.85);
         ctx.lineWidth = 1.4;
         ctx.beginPath();
@@ -1234,16 +1258,11 @@ export function mountExercise3D(container, exercise) {
         ctx.lineTo(lx, ly);
         ctx.stroke();
 
-        // Anchor dot
         ctx.fillStyle = rgbStr(dotColor, 1);
         ctx.beginPath();
         ctx.arc(p2.x, p2.y, 3.2, 0, TAU);
         ctx.fill();
 
-        // Label pill
-        const tw = ctx.measureText(c.label).width;
-        const pw = tw + 16;
-        const ph = 20;
         const px = lx - pw / 2;
         const py = ly - ph / 2;
         ctx.fillStyle = colors.labelBg;
@@ -1258,7 +1277,7 @@ export function mountExercise3D(container, exercise) {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(c.label, lx, ly + 0.5);
-      });
+      }
       ctx.restore();
     }
   }
