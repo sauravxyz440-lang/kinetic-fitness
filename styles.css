@@ -1993,6 +1993,111 @@ button.profile-chip:hover {
   margin-left: 6px;
 }
 
+.v3d-dot.stabilizer {
+  background: var(--amber);
+  margin-left: 6px;
+}
+
+.viewer3d-hud-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.viewer3d-rep {
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(10, 14, 12, 0.72);
+  color: #f3f7f4;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Body Parts & Muscles Worked Breakdown */
+.muscles-card {
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.muscles-impact {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.muscle-tier-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.muscle-tier-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.muscle-tier-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.muscle-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.muscle-pill.primary {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--accent);
+}
+
+.muscle-pill.secondary {
+  background: var(--cyan-soft);
+  border-color: color-mix(in srgb, var(--cyan) 38%, transparent);
+  color: var(--cyan);
+}
+
+.muscle-pill.stabilizer {
+  background: var(--amber-soft);
+  border-color: color-mix(in srgb, var(--amber) 34%, transparent);
+  color: var(--amber);
+}
+
+.ex-targets-line {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.ex-targets-line strong {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
 /* Toast */
 .toast-region {
   position: fixed;
