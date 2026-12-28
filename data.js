@@ -74,6 +74,26 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Elbow Tuck (Arm-to-Torso)",
+                "target": "45°–60°",
+                "goodEffect": "Maximizes chest fiber stretch and keeps shoulder joint centered safely.",
+                "wrongEffect": "Flaring to 90° strains the front rotator cuff and steals power from the pecs."
+          },
+          {
+                "joint": "Bottom Elbow Angle",
+                "target": "75°–90°",
+                "goodEffect": "Reaches full chest depth so pecs load strongly before driving up.",
+                "wrongEffect": "Stopping too high cuts chest growth; excessive flare twists the wrists."
+          },
+          {
+                "joint": "Wrist & Forearm Stack",
+                "target": "90° (vertical)",
+                "goodEffect": "Transfers leg and chest force directly into the barbell with zero leak.",
+                "wrongEffect": "Bent-back wrists waste strength and cause wrist joint pain."
+          }
+    ],
     defaultSets: 4,
     defaultReps: 8,
     defaultWeightKg: 60,
@@ -126,6 +146,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Bench Incline Angle",
+                "target": "30°",
+                "goodEffect": "Targets the upper chest shelf (clavicular pecs) directly.",
+                "wrongEffect": "Going to 60°+ turns the lift into a front-shoulder press instead of chest."
+          },
+          {
+                "joint": "Elbow Tuck Angle",
+                "target": "45°",
+                "goodEffect": "Allows a deep, pain-free upper-pec stretch at the bottom.",
+                "wrongEffect": "Flared elbows pinch the shoulder tendon at heavy dumbbell loads."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 10,
     defaultWeightKg: 22,
@@ -180,6 +214,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Body Alignment (Head–Hip–Ankle)",
+                "target": "180° (straight line)",
+                "goodEffect": "Locks abs, glutes, and ribs together for total pushing stability.",
+                "wrongEffect": "Sagging hips (<165°) overloads the lower back; piked hips reduce chest load."
+          },
+          {
+                "joint": "Elbow Tuck Angle",
+                "target": "40°–45°",
+                "goodEffect": "Loads chest and triceps smoothly while protecting the shoulders.",
+                "wrongEffect": "90° flare creates shoulder impingement and wrist soreness."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 15,
     defaultWeightKg: 0,
@@ -231,6 +279,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Elbow Soft-Bend Angle",
+                "target": "150°–160° (fixed)",
+                "goodEffect": "Keeps the movement a pure chest fly with maximum inner-pec squeeze.",
+                "wrongEffect": "Bending past 120° turns it into a chest press and shifts tension to triceps."
+          },
+          {
+                "joint": "Torso Forward Lean",
+                "target": "15°–20°",
+                "goodEffect": "Aligns cable pull cleanly against pec fibers for constant resistance.",
+                "wrongEffect": "Standing completely upright lets the cable yank you backward."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 12,
@@ -284,6 +346,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Top Elbow Flexion",
+                "target": "45°–60°",
+                "goodEffect": "Brings upper chest/chin over the bar for complete lat contraction.",
+                "wrongEffect": "Stopping at 90° misses peak back activation and strength gains."
+          },
+          {
+                "joint": "Bottom Dead-Hang Extension",
+                "target": "170°–180°",
+                "goodEffect": "Stretches the lats fully and builds stronger connective tissue.",
+                "wrongEffect": "Half-reps cut muscle recruitment and stall progress."
+          }
+    ],
     defaultSets: 4,
     defaultReps: 8,
     defaultWeightKg: 0,
@@ -338,6 +414,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Torso Hinge Angle",
+                "target": "45° forward",
+                "goodEffect": "Balances lat/mid-back pull cleanly against gravity without lower-back burnout.",
+                "wrongEffect": "Standing too upright (70°+) turns it into a shrug; rounding strains lumbar discs."
+          },
+          {
+                "joint": "Peak Elbow Angle",
+                "target": "70°–90°",
+                "goodEffect": "Brings elbows past the torso for thick rhomboid and trap squeeze.",
+                "wrongEffect": "Heaving upright with momentum takes tension straight off the back."
+          }
+    ],
     defaultSets: 4,
     defaultReps: 8,
     defaultWeightKg: 55,
@@ -391,6 +481,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Torso Lean Back",
+                "target": "10°–15°",
+                "goodEffect": "Opens a straight vertical path to pull directly into the upper chest.",
+                "wrongEffect": "Leaning back 35°+ turns it into a seated row with too much momentum."
+          },
+          {
+                "joint": "Bottom Elbow Angle",
+                "target": "60°–80°",
+                "goodEffect": "Fully shortens the lats while keeping shoulders depressed away from ears.",
+                "wrongEffect": "Pulling behind the neck stresses the shoulder capsule unnecessarily."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 45,
@@ -444,6 +548,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Torso Parallel Angle",
+                "target": "10°–20° above flat",
+                "goodEffect": "Maximizes gravity resistance directly across one lat at a time.",
+                "wrongEffect": "Twisting the chest open steals work from the lats and irritates the spine."
+          },
+          {
+                "joint": "Row Path & Elbow Angle",
+                "target": "80°–90° toward hip",
+                "goodEffect": "Biases the lower lats cleanly without shrugging the upper trap.",
+                "wrongEffect": "Pulling straight up to the chest overworks biceps and rear delt only."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 10,
     defaultWeightKg: 24,
@@ -499,6 +617,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Bottom Knee Angle",
+                "target": "80°–95° (parallel+)",
+                "goodEffect": "Activates quads, glutes, and adductors fully through a productive range.",
+                "wrongEffect": "Half-squats limit glute growth; collapsing knees inward risks knee ligaments."
+          },
+          {
+                "joint": "Torso-to-Hip Angle",
+                "target": "45°–60° neutral spine",
+                "goodEffect": "Keeps the barbell balanced directly over midfoot for maximum power.",
+                "wrongEffect": "Excessive forward tip loads the lower back (\"good morning\" squat)."
+          }
+    ],
     defaultSets: 4,
     defaultReps: 6,
     defaultWeightKg: 80,
@@ -553,6 +685,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Soft Knee Lock Angle",
+                "target": "155°–165° (fixed)",
+                "goodEffect": "Locks tension directly onto the hamstrings and glutes all rep long.",
+                "wrongEffect": "Bending knees past 130° shifts tension away into a squat."
+          },
+          {
+                "joint": "Bottom Hip Hinge Angle",
+                "target": "75°–90°",
+                "goodEffect": "Hits maximum hamstring stretch while keeping the spine 100% flat.",
+                "wrongEffect": "Reaching deeper by rounding the lower back puts shear stress on spinal discs."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 10,
     defaultWeightKg: 70,
@@ -607,6 +753,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Front Knee Bottom Angle",
+                "target": "85°–95°",
+                "goodEffect": "Balances deep quad & glute loading with stable midfoot balance.",
+                "wrongEffect": "Stance too short lifts the front heel and overloads the kneecap."
+          },
+          {
+                "joint": "Torso Lean Angle",
+                "target": "15°–25° forward (glute bias)",
+                "goodEffect": "Aligns force into the front glute and quad evenly.",
+                "wrongEffect": "Arching backward shifts load onto the back hip flexor and lower back."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 10,
     defaultWeightKg: 16,
@@ -659,6 +819,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Bottom Knee Angle",
+                "target": "85°–95°",
+                "goodEffect": "Maximizes quad and glute depth while keeping pelvis flat against the pad.",
+                "wrongEffect": "Lowering past the point where tailbone curls off stresses the lower spine."
+          },
+          {
+                "joint": "Top Knee Lockout",
+                "target": "165°–172° (soft bend)",
+                "goodEffect": "Keeps muscles under tension and protects the knee joint safely.",
+                "wrongEffect": "Forcefully snapping to 180°+ hyperextends knees under heavy load."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 120,
@@ -713,6 +887,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Forearm Vertical Angle",
+                "target": "90° straight up",
+                "goodEffect": "Channels shoulder and tricep force vertically with maximum efficiency.",
+                "wrongEffect": "Elbows flaring behind the bar leaks force and strains shoulders."
+          },
+          {
+                "joint": "Top Shoulder Lockout",
+                "target": "175°–180° stacked",
+                "goodEffect": "Stacks barbell directly over ears, shoulders, hips, and midfoot.",
+                "wrongEffect": "Pressing forward arches the lower back and compresses lumbar joints."
+          }
+    ],
     defaultSets: 4,
     defaultReps: 8,
     defaultWeightKg: 40,
@@ -765,6 +953,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Scapular Raise Plane",
+                "target": "25°–30° forward of sides",
+                "goodEffect": "Lines up cleanly with side-delt fibers and frees shoulder joint space.",
+                "wrongEffect": "Raising straight out behind the torso can pinch shoulder tendons."
+          },
+          {
+                "joint": "Top Arm Elevation",
+                "target": "85°–90° (shoulder height)",
+                "goodEffect": "Peaks side-delt tension without upper-trap takeover.",
+                "wrongEffect": "Going above 100° shifts effort to neck traps and irritates the cuff."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 15,
     defaultWeightKg: 8,
@@ -818,6 +1020,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Pull Elbow Angle",
+                "target": "85°–95°",
+                "goodEffect": "Targets rear delts and mid traps cleanly while opening the chest.",
+                "wrongEffect": "Letting elbows drop below shoulders turns it into a bicep curl/row."
+          },
+          {
+                "joint": "External Rotation Angle",
+                "target": "Hands back past ears",
+                "goodEffect": "Strengthens the rotator cuff for healthy posture and pressing stability.",
+                "wrongEffect": "Dragging elbows past hands internally rotates and strains the shoulder."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 15,
     defaultWeightKg: 14,
@@ -869,6 +1085,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Top Elbow Flexion",
+                "target": "35°–50°",
+                "goodEffect": "Fully shortens the biceps peak while keeping tension steady.",
+                "wrongEffect": "Swinging elbows far forward shifts stress onto the front shoulder."
+          },
+          {
+                "joint": "Bottom Extension",
+                "target": "165°–175°",
+                "goodEffect": "Loads the stretched bicep fibers for stronger overall arm growth.",
+                "wrongEffect": "Stopping short at 110° cuts hypertrophy nearly in half."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 12,
@@ -920,6 +1150,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Upper-Arm Torso Angle",
+                "target": "0°–10° (pinned at sides)",
+                "goodEffect": "Turns the elbow into a pure hinge so triceps take 100% of the work.",
+                "wrongEffect": "Letting elbows drift forward or back recruits lats and shoulders."
+          },
+          {
+                "joint": "Bottom Lockout Angle",
+                "target": "170°–180° full extension",
+                "goodEffect": "Contracts all 3 triceps heads completely at peak squeeze.",
+                "wrongEffect": "Cutting the lockout short leaves the outer tricep undertrained."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 18,
@@ -972,6 +1216,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Elbow Flexion Peak",
+                "target": "40°–55°",
+                "goodEffect": "Hits brachialis and forearm thickness evenly with neutral wrists.",
+                "wrongEffect": "Rocking the torso backward wastes effort and strains the lower back."
+          },
+          {
+                "joint": "Wrist Neutral Angle",
+                "target": "180° straight line",
+                "goodEffect": "Transfers forearm grip strength safely with zero wrist strain.",
+                "wrongEffect": "Curling wrists inward irritates inner-elbow tendons."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 14,
@@ -1024,6 +1282,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Top Hip & Pelvis Curl",
+                "target": "70°–90° + pelvic tuck",
+                "goodEffect": "Curls the lower spine so the abs — not just thighs — do the work.",
+                "wrongEffect": "Stopping flat with zero pelvic curl only trains hip flexors."
+          },
+          {
+                "joint": "Shoulder Hang Angle",
+                "target": "165°–175° active hang",
+                "goodEffect": "Eliminates momentum swinging and builds shoulder & grip stability.",
+                "wrongEffect": "Swinging legs creates momentum and removes ab tension."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 0,
@@ -1078,6 +1350,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Head–Hip–Ankle Line",
+                "target": "175°–180° neutral",
+                "goodEffect": "Maximizes deep core bracing while keeping lower back completely safe.",
+                "wrongEffect": "Hip sag (<165°) compresses lower back; piked hips turn off the abs."
+          },
+          {
+                "joint": "Shoulder-to-Elbow Stack",
+                "target": "90° vertical",
+                "goodEffect": "Protects neck and shoulders so core fatigues first.",
+                "wrongEffect": "Elbows far ahead of shoulders strains rotator cuffs quickly."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 45,
     defaultWeightKg: 0,
@@ -1132,6 +1418,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Back Hinge Hip Angle",
+                "target": "85°–105° flat spine",
+                "goodEffect": "Loads glutes and hamstrings like a coiled spring before snapping up.",
+                "wrongEffect": "Squatting the bell straight down steals hip power and hurts knees."
+          },
+          {
+                "joint": "Top Hip Lockout",
+                "target": "178°–180° standing plank",
+                "goodEffect": "Floats the kettlebell cleanly to chest height from pure hip snap.",
+                "wrongEffect": "Leaning backward past 180° jams the lower back."
+          }
+    ],
     defaultSets: 4,
     defaultReps: 20,
     defaultWeightKg: 16,
@@ -1185,6 +1485,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Plank Phase Body Line",
+                "target": "175°–180° braced",
+                "goodEffect": "Protects the lumbar spine during fast repeated transitions.",
+                "wrongEffect": "Collapsing hips downward on fatigue tweaks the lower back."
+          },
+          {
+                "joint": "Landing Knee Angle",
+                "target": "140°–155° soft bend",
+                "goodEffect": "Absorbs jump impact silently through quads and glutes.",
+                "wrongEffect": "Landing stiff-legged hammers knees and ankles."
+          }
+    ],
     defaultSets: 4,
     defaultReps: 12,
     defaultWeightKg: 0,
@@ -1239,6 +1553,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Torso Plank Angle",
+                "target": "175°–180° level hips",
+                "goodEffect": "Forces abs and shoulders to resist bouncing while driving heart rate.",
+                "wrongEffect": "Piking hips high removes abdominal challenge."
+          },
+          {
+                "joint": "Wrist-to-Shoulder Stack",
+                "target": "90° vertical",
+                "goodEffect": "Anchors upper body stably and protects wrists during fast pace.",
+                "wrongEffect": "Drifting shoulders backward overloads triceps and loses rhythm."
+          }
+    ],
     defaultSets: 3,
     defaultReps: 20,
     defaultWeightKg: 0,
@@ -1292,6 +1620,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Front Lunge Knee Angle",
+                "target": "90° heel flat",
+                "goodEffect": "Opens front hip flexor, ankle, and rear groin smoothly.",
+                "wrongEffect": "Lifting the front heel cuts ankle mobility benefit."
+          },
+          {
+                "joint": "Thoracic Rotation Sweep",
+                "target": "70°–90° chest open",
+                "goodEffect": "Restores mid-back rotation and opens tight chest muscles.",
+                "wrongEffect": "Twisting only the neck/arm misses the spine opener."
+          }
+    ],
     defaultSets: 2,
     defaultReps: 8,
     defaultWeightKg: 0,
@@ -1344,6 +1686,20 @@ export const EXERCISES = [
                 }
           ]
     },
+    biomechanics: [
+          {
+                "joint": "Shoulder-Over-Wrist Stack",
+                "target": "90° vertical",
+                "goodEffect": "Isolates spinal wave cleanly across thoracic and lumbar segments.",
+                "wrongEffect": "Shifting forward/back reduces smooth segmental movement."
+          },
+          {
+                "joint": "Spinal Range",
+                "target": "Smooth flexion ↔ extension",
+                "goodEffect": "Lubricates spinal joints, relieves stiffness, and improves breathing.",
+                "wrongEffect": "Forcing end-range in the lower back causes pinching instead of relief."
+          }
+    ],
     defaultSets: 2,
     defaultReps: 10,
     defaultWeightKg: 0,
