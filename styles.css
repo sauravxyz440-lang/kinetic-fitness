@@ -2175,11 +2175,13 @@ button.profile-chip:hover {
 /* Toast */
 .toast-region {
   position: fixed;
-  top: 20px;
-  right: 20px;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 150;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
   pointer-events: none;
 }
@@ -2278,7 +2280,11 @@ button.profile-chip:hover {
   }
 
   .main-content {
-    padding: 20px 16px 32px;
+    padding: 20px 16px 88px;
+  }
+
+  .toast-region {
+    bottom: calc(var(--bottom-nav-h) + 14px);
   }
 
   .live-banner {
