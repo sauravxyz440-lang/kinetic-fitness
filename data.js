@@ -42,6 +42,38 @@ export const EXERCISES = [
       'Inhale and brace on the way down; exhale as you push past the sticking point.',
       'Use safety pins or a spotter when training near failure.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Chest (Pectoralis Major — mid & lower pecs)"
+          ],
+          "secondary": [
+                "Front Shoulders (Anterior Deltoids)",
+                "Triceps (Back of upper arms)"
+          ],
+          "stabilizers": [
+                "Upper Back & Shoulder Blades",
+                "Core & Abs",
+                "Glutes & Quads (leg drive)"
+          ],
+          "impact": "Builds overall chest thickness, horizontal pushing strength, and strong triceps lockout power.",
+          "callouts": [
+                {
+                      "part": "chest",
+                      "label": "Chest",
+                      "tier": "primary"
+                },
+                {
+                      "part": "delt",
+                      "label": "Front Delts",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "upperArm",
+                      "label": "Triceps",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 4,
     defaultReps: 8,
     defaultWeightKg: 60,
@@ -63,6 +95,37 @@ export const EXERCISES = [
       'Stop just shy of clanking the dumbbells at the top to preserve chest tension.',
       'Kick the weights up with your thighs when getting into position to protect your shoulders.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Upper Chest (Clavicular Pectoralis)"
+          ],
+          "secondary": [
+                "Front Shoulders (Anterior Deltoids)",
+                "Triceps (Back of upper arms)"
+          ],
+          "stabilizers": [
+                "Rotator Cuff & Shoulder Blades",
+                "Core & Lower Back"
+          ],
+          "impact": "Targets the upper chest shelf while balancing left/right strength independently with dumbbells.",
+          "callouts": [
+                {
+                      "part": "chest",
+                      "label": "Upper Chest",
+                      "tier": "primary"
+                },
+                {
+                      "part": "delt",
+                      "label": "Front Delts",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "upperArm",
+                      "label": "Triceps",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 10,
     defaultWeightKg: 22,
@@ -84,6 +147,39 @@ export const EXERCISES = [
       'Keep your neck neutral by looking slightly ahead of your fingertips.',
       'Tuck elbows to ~45° rather than letting them flare straight out to the sides.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Chest (Pectoralis Major)"
+          ],
+          "secondary": [
+                "Triceps (Back of upper arms)",
+                "Front Shoulders",
+                "Core & Abs"
+          ],
+          "stabilizers": [
+                "Glutes & Hip Flexors",
+                "Serratus Anterior (rib cage)",
+                "Quads"
+          ],
+          "impact": "Strengthens the entire pushing chain and core stability anywhere using just bodyweight.",
+          "callouts": [
+                {
+                      "part": "chest",
+                      "label": "Chest",
+                      "tier": "primary"
+                },
+                {
+                      "part": "upperArm",
+                      "label": "Triceps",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "core",
+                      "label": "Core",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 15,
     defaultWeightKg: 0,
@@ -105,6 +201,36 @@ export const EXERCISES = [
       'Keep shoulders packed down away from your ears throughout the arc.',
       'Use lighter weight you can control smoothly on the stretch without shoulder pinch.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Chest (Inner & Mid Pectorals)"
+          ],
+          "secondary": [
+                "Front Shoulders (Anterior Deltoids)"
+          ],
+          "stabilizers": [
+                "Biceps (isometric elbow bend)",
+                "Core & Staggered Legs"
+          ],
+          "impact": "Keeps constant tension across the pecs from deep stretch to full center squeeze.",
+          "callouts": [
+                {
+                      "part": "chest",
+                      "label": "Mid & Inner Chest",
+                      "tier": "primary"
+                },
+                {
+                      "part": "delt",
+                      "label": "Front Delts",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "core",
+                      "label": "Core",
+                      "tier": "stabilizer"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 12,
@@ -126,6 +252,38 @@ export const EXERCISES = [
       'Exhale as you pull up; inhale calmly as you lower back to full extension.',
       'Use a resistance band or assisted machine to build strict reps cleanly.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Lats / Outer Back (Latissimus Dorsi)",
+                "Upper & Mid Back (Rhomboids, Traps)"
+          ],
+          "secondary": [
+                "Biceps (Front of upper arms)",
+                "Forearms & Grip"
+          ],
+          "stabilizers": [
+                "Core & Abs",
+                "Rear Shoulders"
+          ],
+          "impact": "Builds a wide, strong V-taper back, impressive grip strength, and relative bodyweight power.",
+          "callouts": [
+                {
+                      "part": "back",
+                      "label": "Lats & Upper Back",
+                      "tier": "primary"
+                },
+                {
+                      "part": "upperArm",
+                      "label": "Biceps",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "forearm",
+                      "label": "Forearms / Grip",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 4,
     defaultReps: 8,
     defaultWeightKg: 0,
@@ -147,6 +305,39 @@ export const EXERCISES = [
       'Keep torso angle consistent instead of standing upright on every pull.',
       'Think about driving your elbows behind your torso, not just pulling with biceps.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Mid & Upper Back (Rhomboids, Traps, Lats)"
+          ],
+          "secondary": [
+                "Biceps",
+                "Rear Shoulders",
+                "Forearms & Grip"
+          ],
+          "stabilizers": [
+                "Lower Back (Erector Spinae)",
+                "Hamstrings & Glutes",
+                "Core & Abs"
+          ],
+          "impact": "Thickens the entire back while strengthening the hip hinge and spinal stability.",
+          "callouts": [
+                {
+                      "part": "back",
+                      "label": "Mid Back & Lats",
+                      "tier": "primary"
+                },
+                {
+                      "part": "upperArm",
+                      "label": "Biceps",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "thigh",
+                      "label": "Hamstrings",
+                      "tier": "stabilizer"
+                }
+          ]
+    },
     defaultSets: 4,
     defaultReps: 8,
     defaultWeightKg: 55,
@@ -168,6 +359,38 @@ export const EXERCISES = [
       'Avoid swinging far backward to heave heavy stacks with momentum.',
       'Pause briefly at chest level and squeeze your shoulder blades down and together.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Lats / Side Back (Latissimus Dorsi)"
+          ],
+          "secondary": [
+                "Upper Back (Teres Major & Rhomboids)",
+                "Biceps",
+                "Forearms & Grip"
+          ],
+          "stabilizers": [
+                "Core & Abs",
+                "Rear Shoulders"
+          ],
+          "impact": "Isolates back width cleanly with controlled weight — great for building up toward pull-ups.",
+          "callouts": [
+                {
+                      "part": "back",
+                      "label": "Lats",
+                      "tier": "primary"
+                },
+                {
+                      "part": "upperArm",
+                      "label": "Biceps",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "forearm",
+                      "label": "Grip",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 45,
@@ -189,6 +412,38 @@ export const EXERCISES = [
       'Keep your supporting shoulder strong — do not collapse into the bench.',
       'Train your weaker side first and match those reps on the stronger side.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Lats & Mid Back (one side at a time)"
+          ],
+          "secondary": [
+                "Rear Shoulders",
+                "Biceps",
+                "Forearms & Grip"
+          ],
+          "stabilizers": [
+                "Obliques & Core (anti-rotation)",
+                "Glutes & Supporting Shoulder"
+          ],
+          "impact": "Fixes side-to-side back imbalances while forcing your core to resist twisting.",
+          "callouts": [
+                {
+                      "part": "back",
+                      "label": "Lats & Mid Back",
+                      "tier": "primary"
+                },
+                {
+                      "part": "upperArm",
+                      "label": "Biceps",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "core",
+                      "label": "Obliques / Core",
+                      "tier": "stabilizer"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 10,
     defaultWeightKg: 24,
@@ -210,6 +465,40 @@ export const EXERCISES = [
       'Keep heels firmly grounded; use elevated plates or lifting shoes if ankle mobility is tight.',
       'Avoid excessive lower-back rounding ("butt wink") at the bottom; adjust depth to stay neutral.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Quads (Front of thighs)",
+                "Glutes (Hips & Butt)"
+          ],
+          "secondary": [
+                "Hamstrings (Back of thighs)",
+                "Adductors (Inner thighs)",
+                "Calves"
+          ],
+          "stabilizers": [
+                "Lower Back & Spine",
+                "Core & Abs",
+                "Upper Back (bar shelf)"
+          ],
+          "impact": "The king lower-body lift for building strong legs, powerful glutes, and total-body strength.",
+          "callouts": [
+                {
+                      "part": "thigh",
+                      "label": "Quads & Hams",
+                      "tier": "primary"
+                },
+                {
+                      "part": "glute",
+                      "label": "Glutes",
+                      "tier": "primary"
+                },
+                {
+                      "part": "core",
+                      "label": "Core & Back",
+                      "tier": "stabilizer"
+                }
+          ]
+    },
     defaultSets: 4,
     defaultReps: 6,
     defaultWeightKg: 80,
@@ -231,6 +520,39 @@ export const EXERCISES = [
       'Keep the bar touching or hovering right against your legs — drifting forward strains the spine.',
       'Keep your chin tucked in line with your torso instead of craning upward at the mirror.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Hamstrings (Back of thighs)",
+                "Glutes"
+          ],
+          "secondary": [
+                "Lower Back (Erector Spinae)",
+                "Upper Back & Traps",
+                "Forearms & Grip"
+          ],
+          "stabilizers": [
+                "Core & Abs",
+                "Calves"
+          ],
+          "impact": "Builds strong, resilient hamstrings, powerful hips, and bulletproof posterior-chain posture.",
+          "callouts": [
+                {
+                      "part": "thigh",
+                      "label": "Hamstrings",
+                      "tier": "primary"
+                },
+                {
+                      "part": "glute",
+                      "label": "Glutes",
+                      "tier": "primary"
+                },
+                {
+                      "part": "back",
+                      "label": "Lower/Upper Back",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 10,
     defaultWeightKg: 70,
@@ -252,6 +574,39 @@ export const EXERCISES = [
       'Use a stance long enough so your front heel stays planted flat throughout.',
       'Hold a light counterbalance or dumbbell in one hand if balance limits your reps.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Front Quads (Front of thigh)",
+                "Front Glutes"
+          ],
+          "secondary": [
+                "Hamstrings",
+                "Calves",
+                "Adductors & Hip Stabilizers"
+          ],
+          "stabilizers": [
+                "Core & Obliques",
+                "Forearms / Grip (holding dumbbells)"
+          ],
+          "impact": "Unmatched single-leg strength builder that corrects leg imbalances and challenges balance.",
+          "callouts": [
+                {
+                      "part": "thigh",
+                      "label": "Front Quads",
+                      "tier": "primary"
+                },
+                {
+                      "part": "glute",
+                      "label": "Front Glutes",
+                      "tier": "primary"
+                },
+                {
+                      "part": "shin",
+                      "label": "Calves",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 10,
     defaultWeightKg: 16,
@@ -273,6 +628,37 @@ export const EXERCISES = [
       'Never forcefully snap or hyperextend your knees at the top of the press.',
       'Keep knees aligned with toes and hold the side handles firmly to anchor your torso.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Quads (Front of thighs)",
+                "Glutes"
+          ],
+          "secondary": [
+                "Hamstrings",
+                "Calves"
+          ],
+          "stabilizers": [
+                "Core & Lower Back (kept flat on pad)"
+          ],
+          "impact": "Loads the legs heavily with zero balance limit or spinal compression.",
+          "callouts": [
+                {
+                      "part": "thigh",
+                      "label": "Quads",
+                      "tier": "primary"
+                },
+                {
+                      "part": "glute",
+                      "label": "Glutes",
+                      "tier": "primary"
+                },
+                {
+                      "part": "shin",
+                      "label": "Calves",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 120,
@@ -294,6 +680,39 @@ export const EXERCISES = [
       'Keep wrists straight and bar stacked over the heel of your palm, not bent back.',
       'Take a firm breath and brace your core before initiating each rep.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Shoulders (Front & Side Deltoids)"
+          ],
+          "secondary": [
+                "Triceps",
+                "Upper Chest",
+                "Upper Traps"
+          ],
+          "stabilizers": [
+                "Core & Abs",
+                "Glutes & Quads",
+                "Lower Back"
+          ],
+          "impact": "Develops strong, broad shoulders and full-body vertical pressing stability.",
+          "callouts": [
+                {
+                      "part": "delt",
+                      "label": "Shoulders",
+                      "tier": "primary"
+                },
+                {
+                      "part": "upperArm",
+                      "label": "Triceps",
+                      "tier": "primary"
+                },
+                {
+                      "part": "core",
+                      "label": "Core",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 4,
     defaultReps: 8,
     defaultWeightKg: 40,
@@ -315,6 +734,37 @@ export const EXERCISES = [
       'Do not swing your torso or heave heavy dumbbells with hip momentum.',
       'Keep hands slightly below or level with elbows to reduce shoulder irritation.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Side Shoulders (Lateral Deltoids)"
+          ],
+          "secondary": [
+                "Front Deltoids",
+                "Upper Traps (minimal when controlled)"
+          ],
+          "stabilizers": [
+                "Core",
+                "Forearms / Grip"
+          ],
+          "impact": "Isolates the side delts directly to create wider, balanced shoulders.",
+          "callouts": [
+                {
+                      "part": "delt",
+                      "label": "Side Delts",
+                      "tier": "primary"
+                },
+                {
+                      "part": "upperArm",
+                      "label": "Upper Arms",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "core",
+                      "label": "Core",
+                      "tier": "stabilizer"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 15,
     defaultWeightKg: 8,
@@ -336,6 +786,38 @@ export const EXERCISES = [
       'Keep ribs down and glutes lightly engaged so you do not lean back heavily.',
       'Prioritize clean external rotation and pause over heavy stack weight.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Rear Shoulders (Posterior Deltoids)",
+                "Upper Back (Rhomboids & Mid Traps)"
+          ],
+          "secondary": [
+                "Rotator Cuff (External Rotators)",
+                "Biceps & Forearms"
+          ],
+          "stabilizers": [
+                "Core & Ribs",
+                "Glutes"
+          ],
+          "impact": "Strengthens posture, shoulder health, and the often-neglected back of the shoulders.",
+          "callouts": [
+                {
+                      "part": "delt",
+                      "label": "Rear Delts",
+                      "tier": "primary"
+                },
+                {
+                      "part": "back",
+                      "label": "Upper Back",
+                      "tier": "primary"
+                },
+                {
+                      "part": "forearm",
+                      "label": "Forearms",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 15,
     defaultWeightKg: 14,
@@ -357,6 +839,36 @@ export const EXERCISES = [
       'Control the lowering phase (2–3 seconds) instead of dropping the dumbbells.',
       'Keep wrists straight and neutral rather than curling them back.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Biceps (Front of upper arms)"
+          ],
+          "secondary": [
+                "Forearms (Brachioradialis & Wrist Flexors)"
+          ],
+          "stabilizers": [
+                "Front Shoulders",
+                "Core & Lower Back"
+          ],
+          "impact": "Isolates the front upper arm for balanced elbow flexion strength and arm shape.",
+          "callouts": [
+                {
+                      "part": "upperArm",
+                      "label": "Biceps",
+                      "tier": "primary"
+                },
+                {
+                      "part": "forearm",
+                      "label": "Forearms",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "core",
+                      "label": "Core",
+                      "tier": "stabilizer"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 12,
@@ -378,6 +890,36 @@ export const EXERCISES = [
       'Keep elbows stationary like a hinge throughout every single rep.',
       'Use a long rope (or two handles) if your range feels cut short at lockout.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Triceps (All 3 heads — back of upper arms)"
+          ],
+          "secondary": [
+                "Forearms & Grip"
+          ],
+          "stabilizers": [
+                "Core & Abs",
+                "Shoulder Blades"
+          ],
+          "impact": "Isolates arm extension cleanly to boost bench press lockout and back-of-arm strength.",
+          "callouts": [
+                {
+                      "part": "upperArm",
+                      "label": "Triceps",
+                      "tier": "primary"
+                },
+                {
+                      "part": "forearm",
+                      "label": "Forearms",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "core",
+                      "label": "Core",
+                      "tier": "stabilizer"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 18,
@@ -399,6 +941,37 @@ export const EXERCISES = [
       'Pause briefly at the top without resting the dumbbells on your shoulders.',
       'Keep elbows tucked near your sides to keep tension on brachialis and forearms.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Brachialis (outer upper arm)",
+                "Forearms (Brachioradialis)"
+          ],
+          "secondary": [
+                "Biceps"
+          ],
+          "stabilizers": [
+                "Wrists",
+                "Core"
+          ],
+          "impact": "Adds arm thickness, stronger neutral grip, and wrist/elbow durability.",
+          "callouts": [
+                {
+                      "part": "upperArm",
+                      "label": "Biceps / Brachialis",
+                      "tier": "primary"
+                },
+                {
+                      "part": "forearm",
+                      "label": "Forearms",
+                      "tier": "primary"
+                },
+                {
+                      "part": "delt",
+                      "label": "Shoulders",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 14,
@@ -420,6 +993,37 @@ export const EXERCISES = [
       'Pause momentarily at the bottom if momentum builds up so every rep starts dead.',
       'Use wrist straps if grip gives out before your core fatigues.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Lower Abs (Rectus Abdominis)",
+                "Obliques"
+          ],
+          "secondary": [
+                "Hip Flexors",
+                "Forearms & Grip"
+          ],
+          "stabilizers": [
+                "Lats & Shoulders (active hang)"
+          ],
+          "impact": "Builds strong lower abdominal control, spinal flexion strength, and hanging grip endurance.",
+          "callouts": [
+                {
+                      "part": "core",
+                      "label": "Lower Abs",
+                      "tier": "primary"
+                },
+                {
+                      "part": "thigh",
+                      "label": "Hip Flexors",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "forearm",
+                      "label": "Grip",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 12,
     defaultWeightKg: 0,
@@ -441,6 +1045,39 @@ export const EXERCISES = [
       'Never hold your breath — take controlled, shallow diaphragmatic breaths.',
       'Keep shoulders stacked directly over elbows to protect neck and rotator cuffs.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Deep Core & Abs (Transverse & Rectus Abdominis)",
+                "Obliques"
+          ],
+          "secondary": [
+                "Shoulders",
+                "Glutes"
+          ],
+          "stabilizers": [
+                "Quads",
+                "Lower Back",
+                "Chest & Serratus"
+          ],
+          "impact": "Teaches full-body anti-extension bracing to protect the lower back in every lift.",
+          "callouts": [
+                {
+                      "part": "core",
+                      "label": "Core & Abs",
+                      "tier": "primary"
+                },
+                {
+                      "part": "delt",
+                      "label": "Shoulders",
+                      "tier": "secondary"
+                },
+                {
+                      "part": "glute",
+                      "label": "Glutes",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 45,
     defaultWeightKg: 0,
@@ -462,6 +1099,39 @@ export const EXERCISES = [
       'Keep your back completely flat from setup through every backswing.',
       'Sharp exhale at the top of the hip snap; inhale as the bell drops back.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Glutes",
+                "Hamstrings (Back of thighs)"
+          ],
+          "secondary": [
+                "Lower & Upper Back",
+                "Core & Abs",
+                "Cardiovascular System (Heart & Lungs)"
+          ],
+          "stabilizers": [
+                "Forearms & Grip",
+                "Shoulders"
+          ],
+          "impact": "Explosive conditioning movement that builds hip power, stamina, and fat-burning output.",
+          "callouts": [
+                {
+                      "part": "glute",
+                      "label": "Glutes",
+                      "tier": "primary"
+                },
+                {
+                      "part": "thigh",
+                      "label": "Hamstrings",
+                      "tier": "primary"
+                },
+                {
+                      "part": "back",
+                      "label": "Back & Lungs",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 4,
     defaultReps: 20,
     defaultWeightKg: 16,
@@ -483,6 +1153,38 @@ export const EXERCISES = [
       'Avoid letting your lower back collapse when kicking back into the plank.',
       'Step back instead of jumping if joints feel fatigued or form breaks down.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Full Body (Quads, Chest, Core)",
+                "Cardiovascular System (Heart & Lungs)"
+          ],
+          "secondary": [
+                "Glutes",
+                "Shoulders & Triceps"
+          ],
+          "stabilizers": [
+                "Calves & Ankles",
+                "Lower Back"
+          ],
+          "impact": "High-intensity conditioning drill that elevates heart rate and works almost every muscle at once.",
+          "callouts": [
+                {
+                      "part": "chest",
+                      "label": "Chest",
+                      "tier": "primary"
+                },
+                {
+                      "part": "core",
+                      "label": "Core",
+                      "tier": "primary"
+                },
+                {
+                      "part": "thigh",
+                      "label": "Legs & Heart",
+                      "tier": "primary"
+                }
+          ]
+    },
     defaultSets: 4,
     defaultReps: 12,
     defaultWeightKg: 0,
@@ -504,6 +1206,39 @@ export const EXERCISES = [
       'Keep breathing rhythmically rather than tensing up and holding your breath.',
       'Slow down the tempo first if lower back starts rocking side to side.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Core & Abs",
+                "Hip Flexors & Quads"
+          ],
+          "secondary": [
+                "Shoulders",
+                "Chest",
+                "Cardiovascular System"
+          ],
+          "stabilizers": [
+                "Glutes",
+                "Wrists & Forearms"
+          ],
+          "impact": "Combines dynamic core stability with brisk cardio conditioning.",
+          "callouts": [
+                {
+                      "part": "core",
+                      "label": "Abs / Core",
+                      "tier": "primary"
+                },
+                {
+                      "part": "thigh",
+                      "label": "Hip Flexors",
+                      "tier": "primary"
+                },
+                {
+                      "part": "delt",
+                      "label": "Shoulders",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 3,
     defaultReps: 20,
     defaultWeightKg: 0,
@@ -525,6 +1260,38 @@ export const EXERCISES = [
       'Keep your front heel flat on the floor as your elbow drops downward.',
       'Exhale deeply as you rotate your chest open toward the ceiling.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Hip Flexors & Groin",
+                "Hamstrings & Glutes",
+                "Thoracic (Upper/Mid) Spine"
+          ],
+          "secondary": [
+                "Shoulders & Chest Opener",
+                "Core"
+          ],
+          "stabilizers": [
+                "Calves & Ankles"
+          ],
+          "impact": "All-in-one dynamic warm-up that unlocks tight hips, hamstrings, chest, and mid-back rotation.",
+          "callouts": [
+                {
+                      "part": "glute",
+                      "label": "Hips & Glutes",
+                      "tier": "primary"
+                },
+                {
+                      "part": "thigh",
+                      "label": "Hamstrings",
+                      "tier": "primary"
+                },
+                {
+                      "part": "back",
+                      "label": "Mid-Back Rotation",
+                      "tier": "primary"
+                }
+          ]
+    },
     defaultSets: 2,
     defaultReps: 8,
     defaultWeightKg: 0,
@@ -546,6 +1313,37 @@ export const EXERCISES = [
       'Keep elbows straight and hands positioned directly under your shoulders.',
       'Stop immediately if you feel sharp pinching in the spine or wrists; fold a towel under knees if needed.',
     ],
+    musclesWorked: {
+          "primary": [
+                "Spine (Thoracic & Lumbar Mobility)",
+                "Core & Abdominals"
+          ],
+          "secondary": [
+                "Shoulders & Shoulder Blades",
+                "Hips & Pelvis"
+          ],
+          "stabilizers": [
+                "Arms & Wrists"
+          ],
+          "impact": "Gently mobilizes every spinal segment, relieves stiffness, and improves breathing mechanics.",
+          "callouts": [
+                {
+                      "part": "back",
+                      "label": "Full Spine",
+                      "tier": "primary"
+                },
+                {
+                      "part": "core",
+                      "label": "Core",
+                      "tier": "primary"
+                },
+                {
+                      "part": "delt",
+                      "label": "Shoulders",
+                      "tier": "secondary"
+                }
+          ]
+    },
     defaultSets: 2,
     defaultReps: 10,
     defaultWeightKg: 0,
