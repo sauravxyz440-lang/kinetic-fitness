@@ -8,7 +8,7 @@ import {
   ACCENT_PRESETS,
   getExerciseById,
   isoDate,
-} from './data.js?v=5';
+} from './data.js?v=6';
 import {
   getState,
   updateState,
@@ -30,10 +30,10 @@ import {
   getExercisePR,
   getMuscleBreakdown,
   addHydration,
-} from './store.js?v=5';
-import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=5';
-import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=5';
-import { mountExercise3D } from './exercise3d.js?v=5';
+} from './store.js?v=6';
+import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=6';
+import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=6';
+import { mountExercise3D } from './exercise3d.js?v=6';
 
 // UI transient state
 let currentRoute = 'dashboard';
@@ -621,6 +621,40 @@ function openExerciseDetailModal(exerciseId) {
     `
     : '';
 
+  const bioHtml =
+    Array.isArray(ex.biomechanics) && ex.biomechanics.length
+      ? `
+      <div class="bio-card" role="region" aria-label="Recommended joint angles and biomechanical effect">
+        <h3 class="guide-block-title">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 20h16" />
+            <path d="M4 20 17 7" />
+            <path d="M11 20a7 7 0 0 0-2-5" />
+          </svg>
+          <span>Exact Angles &amp; How They Affect Your Body</span>
+        </h3>
+        <div class="bio-list">
+          ${ex.biomechanics
+            .map(
+              (b) => `
+            <div class="bio-item">
+              <div class="bio-head">
+                <strong>${escapeHtml(b.joint)}</strong>
+                <span class="bio-target">Ideal: ${escapeHtml(b.target)}</span>
+              </div>
+              <div class="bio-effects">
+                <span class="bio-good"><strong>Right angle:</strong> ${escapeHtml(b.goodEffect)}</span>
+                <span class="bio-warn"><strong>Wrong angle:</strong> ${escapeHtml(b.wrongEffect)}</span>
+              </div>
+            </div>
+          `,
+            )
+            .join('')}
+        </div>
+      </div>
+    `
+      : '';
+
   openModal({
     title: ex.name,
     bodyHtml: `
@@ -631,6 +665,7 @@ function openExerciseDetailModal(exerciseId) {
         ${ex.secondary.map((sec) => `<span class="badge">+ ${escapeHtml(sec)}</span>`).join('')}
       </div>
       ${viewerSectionHtml}
+      ${bioHtml}
       ${musclesHtml}
       <div class="grid-3">
         <div class="kpi-card">
