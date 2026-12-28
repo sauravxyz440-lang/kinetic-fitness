@@ -8,7 +8,7 @@ import {
   ACCENT_PRESETS,
   getExerciseById,
   isoDate,
-} from './data.js?v=4';
+} from './data.js?v=5';
 import {
   getState,
   updateState,
@@ -30,10 +30,10 @@ import {
   getExercisePR,
   getMuscleBreakdown,
   addHydration,
-} from './store.js?v=4';
-import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=4';
-import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=4';
-import { mountExercise3D } from './exercise3d.js?v=4';
+} from './store.js?v=5';
+import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=5';
+import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=5';
+import { mountExercise3D } from './exercise3d.js?v=5';
 
 // UI transient state
 let currentRoute = 'dashboard';
@@ -577,6 +577,50 @@ function openExerciseDetailModal(exerciseId) {
     `
       : '';
 
+  const mw = ex.musclesWorked;
+  const musclesHtml = mw
+    ? `
+      <div class="muscles-card" role="region" aria-label="Body parts and muscles worked">
+        <h3 class="guide-block-title">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5" r="2.5" />
+            <path d="M12 7.5v6m-5-3.5h10M12 13.5l-3.5 7M12 13.5l3.5 7" />
+          </svg>
+          <span>Body Parts &amp; Muscles Affected</span>
+        </h3>
+        ${mw.impact ? `<p class="muscles-impact">${escapeHtml(mw.impact)}</p>` : ''}
+        <div class="muscle-tier-row">
+          <span class="muscle-tier-label"><span class="v3d-dot primary"></span> Main Target (Primary)</span>
+          <div class="muscle-tier-pills">
+            ${(mw.primary || []).map((m) => `<span class="muscle-pill primary">${escapeHtml(m)}</span>`).join('')}
+          </div>
+        </div>
+        ${
+          (mw.secondary || []).length
+            ? `
+          <div class="muscle-tier-row">
+            <span class="muscle-tier-label"><span class="v3d-dot secondary"></span> Supporting (Secondary)</span>
+            <div class="muscle-tier-pills">
+              ${mw.secondary.map((m) => `<span class="muscle-pill secondary">${escapeHtml(m)}</span>`).join('')}
+            </div>
+          </div>`
+            : ''
+        }
+        ${
+          (mw.stabilizers || []).length
+            ? `
+          <div class="muscle-tier-row">
+            <span class="muscle-tier-label"><span class="v3d-dot stabilizer"></span> Stabilizers (Support &amp; Balance)</span>
+            <div class="muscle-tier-pills">
+              ${mw.stabilizers.map((m) => `<span class="muscle-pill stabilizer">${escapeHtml(m)}</span>`).join('')}
+            </div>
+          </div>`
+            : ''
+        }
+      </div>
+    `
+    : '';
+
   openModal({
     title: ex.name,
     bodyHtml: `
@@ -587,6 +631,7 @@ function openExerciseDetailModal(exerciseId) {
         ${ex.secondary.map((sec) => `<span class="badge">+ ${escapeHtml(sec)}</span>`).join('')}
       </div>
       ${viewerSectionHtml}
+      ${musclesHtml}
       <div class="grid-3">
         <div class="kpi-card">
           <span class="kpi-label">Best Load</span>
@@ -1713,6 +1758,14 @@ function updateExerciseResults() {
                 <span class="badge badge-accent">${escapeHtml(ex.muscle)}</span>
               </div>
               <p>${escapeHtml(ex.cues[0])}</p>
+              ${
+                ex.musclesWorked?.primary
+                  ? `<div class="ex-targets-line"><strong>Affects:</strong> ${escapeHtml([
+                      ...ex.musclesWorked.primary.map((s) => s.split(' (')[0]),
+                      ...(ex.musclesWorked.secondary || []).slice(0, 2).map((s) => s.split(' (')[0]),
+                    ].join(', '))}</div>`
+                  : ''
+              }
               <div class="template-meta" style="margin-top:auto;">
                 <span class="badge">${escapeHtml(ex.equipment)}</span>
                 <span class="badge">${escapeHtml(ex.difficulty)}</span>
