@@ -2098,6 +2098,80 @@ button.profile-chip:hover {
   font-weight: 700;
 }
 
+/* Biomechanics: Joint Angles & Effects Card */
+.bio-card {
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.bio-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bio-head strong {
+  font-size: 0.9rem;
+}
+
+.bio-target {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+.bio-effects {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.bio-good {
+  color: var(--text-secondary);
+}
+
+.bio-good strong {
+  color: var(--accent);
+}
+
+.bio-warn {
+  color: var(--text-secondary);
+}
+
+.bio-warn strong {
+  color: var(--amber);
+}
+
 /* Toast */
 .toast-region {
   position: fixed;
