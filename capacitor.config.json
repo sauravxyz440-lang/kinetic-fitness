@@ -1,0 +1,10 @@
+{
+  "appId": "com.saurav.kineticfitness",
+  "appName": "Kinetic Fitness",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#090b0a",
+  "server": {
+    "androidScheme": "https"
+  }
+}
