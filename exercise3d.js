@@ -17,7 +17,43 @@ const vCross = (a, b) => [
   a[2] * b[0] - a[0] * b[2],
   a[0] * b[1] - a[1] * b[0],
 ];
-const vDot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function vDot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+
+function jointAngleDeg(a, vertex, b) {
+  const u = vNorm(vSub(a, vertex));
+  const v = vNorm(vSub(b, vertex));
+  const c = Math.max(-1, Math.min(1, vDot(u, v)));
+  return Math.round((Math.acos(c) * 180) / Math.PI);
+}
+
+// Live 3D protractor arcs for EVERY exercise (a -> vertex -> b)
+const JOINT_PROTRACTORS = {
+  'barbell-bench-press':    [{ a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '75°–90° bot', min: 70, max: 175 }],
+  'incline-db-press':       [{ a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '30° bench', min: 70, max: 175 }],
+  'push-ups':               [{ a: 'head', v: 'pelvis', b: 'rAn', name: 'Body', target: '180°', min: 162, max: 185 }, { a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '45° tuck', min: 70, max: 180 }],
+  'cable-chest-fly':        [{ a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '150°–160°', min: 135, max: 175 }],
+  'pull-ups':               [{ a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '45°–180°', min: 40, max: 180 }],
+  'barbell-row':            [{ a: 'chest', v: 'pelvis', b: 'rKn', name: 'Hip', target: '~130° hinge', min: 95, max: 145 }, { a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '70°–90° top', min: 65, max: 175 }],
+  'lat-pulldown':           [{ a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '60°–175°', min: 55, max: 180 }],
+  'single-arm-db-row':      [{ a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '80°–90° top', min: 70, max: 175 }],
+  'back-squat':             [{ a: 'rHip', v: 'rKn', b: 'rAn', name: 'Knee', target: '80°–95° bot', min: 75, max: 180 }, { a: 'chest', v: 'pelvis', b: 'rKn', name: 'Hip', target: 'Neutral', min: 65, max: 180 }],
+  'romanian-deadlift':      [{ a: 'chest', v: 'pelvis', b: 'rKn', name: 'Hip', target: '75°–90° bot', min: 70, max: 180 }, { a: 'rHip', v: 'rKn', b: 'rAn', name: 'Knee', target: '155°–165°', min: 145, max: 178 }],
+  'bulgarian-split-squat':  [{ a: 'lHip', v: 'lKn', b: 'lAn', name: 'Front Knee', target: '85°–95° bot', min: 75, max: 180 }],
+  'leg-press':              [{ a: 'rHip', v: 'rKn', b: 'rAn', name: 'Knee', target: '85°–172°', min: 80, max: 174 }],
+  'overhead-press':         [{ a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '90°→178°', min: 75, max: 180 }],
+  'lateral-raise':          [{ a: 'pelvis', v: 'rSh', b: 'rEl', name: 'Arm Raise', target: '≤90°', min: 0, max: 96 }],
+  'face-pull':              [{ a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '85°–95°', min: 70, max: 175 }],
+  'db-bicep-curl':          [{ a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '35°–175°', min: 30, max: 180 }],
+  'tricep-rope-pushdown':   [{ a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '90°→178°', min: 75, max: 180 }],
+  'hammer-curl':            [{ a: 'rSh', v: 'rEl', b: 'rWr', name: 'Elbow', target: '40°–175°', min: 35, max: 180 }],
+  'hanging-knee-raise':     [{ a: 'chest', v: 'pelvis', b: 'rKn', name: 'Hip', target: '70°–90° top', min: 60, max: 180 }],
+  'plank-hold':             [{ a: 'head', v: 'pelvis', b: 'rAn', name: 'Body Line', target: '175°–180°', min: 165, max: 185 }, { a: 'rSh', v: 'rEl', b: 'rWr', name: 'Arm', target: '90°', min: 75, max: 115 }],
+  'kb-swing':               [{ a: 'chest', v: 'pelvis', b: 'rKn', name: 'Hip Snap', target: '90°→178°', min: 80, max: 182 }],
+  'burpees':                [{ a: 'rHip', v: 'rKn', b: 'rAn', name: 'Knee', target: 'Soft land', min: 75, max: 180 }],
+  'mountain-climbers':      [{ a: 'head', v: 'pelvis', b: 'rAn', name: 'Plank', target: '175°–180°', min: 160, max: 185 }],
+  'world-greatest-stretch': [{ a: 'lHip', v: 'lKn', b: 'lAn', name: 'Lunge Knee', target: '90°', min: 75, max: 110 }],
+  'cat-cow-thoracic':       [{ a: 'pelvis', v: 'chest', b: 'head', name: 'Spine', target: 'Full Wave', min: 110, max: 185 }],
+};
 
 function repWave(t) {
   const s = 0.5 - 0.5 * Math.cos(t * TAU);
@@ -747,6 +783,7 @@ export function mountExercise3D(container, exercise) {
   let distance = 3.15;
   let playing = true;
   let showLabels = true;
+  let showAngles = true;
   let speed = 1;
   let phase = 0;
   let repCount = 1;
@@ -782,6 +819,7 @@ export function mountExercise3D(container, exercise) {
         <option value="1" selected>1×</option>
         <option value="1.5">1.5×</option>
       </select>
+      <button type="button" class="btn btn-secondary btn-sm" id="v3d-angles-btn" aria-pressed="true" aria-label="Toggle live joint angles">Angles</button>
       <button type="button" class="btn btn-secondary btn-sm" id="v3d-labels-btn" aria-pressed="true" aria-label="Toggle body part labels">Labels</button>
     </div>
     <div class="viewer3d-angles" role="group" aria-label="Camera angle presets">
@@ -804,6 +842,7 @@ export function mountExercise3D(container, exercise) {
   const repEl = container.querySelector('#v3d-rep');
   const playBtn = container.querySelector('#v3d-play');
   const labelsBtn = container.querySelector('#v3d-labels-btn');
+  const anglesBtn = container.querySelector('#v3d-angles-btn');
   const scrubEl = container.querySelector('#v3d-scrub');
   const speedEl = container.querySelector('#v3d-speed');
 
@@ -1280,6 +1319,68 @@ export function mountExercise3D(container, exercise) {
       }
       ctx.restore();
     }
+
+    // Real-time 3D Joint Angle Protractor Arcs & Degree Readouts
+    if (showAngles) {
+      const specs = JOINT_PROTRACTORS[exercise.id] || [];
+      ctx.save();
+      ctx.font = '800 10.5px ui-monospace, Consolas, monospace';
+      specs.forEach((sp, idx) => {
+        const ptA = pose[sp.a];
+        const ptV = pose[sp.v];
+        const ptB = pose[sp.b];
+        if (!ptA || !ptV || !ptB) return;
+        const pA = cam.project(ptA);
+        const pV = cam.project(ptV);
+        const pB = cam.project(ptB);
+        if (!pA || !pV || !pB) return;
+
+        const deg = jointAngleDeg(ptA, ptV, ptB);
+        const inRange = deg >= sp.min && deg <= sp.max;
+        const arcColor = inRange ? colors.accent : colors.stabilizer;
+
+        const ang1 = Math.atan2(pA.y - pV.y, pA.x - pV.x);
+        const ang2 = Math.atan2(pB.y - pV.y, pB.x - pV.x);
+        let diff = ang2 - ang1;
+        while (diff > Math.PI) diff -= TAU;
+        while (diff < -Math.PI) diff += TAU;
+        const r = Math.min(34, Math.max(18, 0.24 * pV.scale));
+
+        // Translucent angle wedge
+        ctx.fillStyle = rgbStr(arcColor, 0.22);
+        ctx.strokeStyle = rgbStr(arcColor, 0.95);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pV.x, pV.y);
+        ctx.arc(pV.x, pV.y, r, ang1, ang1 + diff, diff < 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Crisp degree badge near outer arc bisector
+        const midAng = ang1 + diff / 2;
+        const text = `${sp.name} ${deg}°`;
+        const tw = ctx.measureText(text).width;
+        const pw = tw + 14;
+        const ph = 19;
+        const bx = Math.max(pw / 2 + 8, Math.min(width - pw / 2 - 8, pV.x + Math.cos(midAng) * (r + 28)));
+        const by = Math.max(46, Math.min(height - 26, pV.y + Math.sin(midAng) * (r + 22) + idx * 4));
+
+        ctx.fillStyle = colors.labelBg;
+        ctx.strokeStyle = rgbStr(arcColor, 0.92);
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.roundRect(bx - pw / 2, by - ph / 2, pw, ph, 9);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = rgbStr(arcColor, 1);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, bx, by + 0.5);
+      });
+      ctx.restore();
+    }
   }
 
   function loop(now) {
@@ -1329,6 +1430,14 @@ export function mountExercise3D(container, exercise) {
     labelsBtn.setAttribute('aria-pressed', String(showLabels));
     labelsBtn.classList.toggle('btn-secondary', showLabels);
     labelsBtn.classList.toggle('btn-ghost', !showLabels);
+    renderFrame();
+  });
+
+  anglesBtn.addEventListener('click', () => {
+    showAngles = !showAngles;
+    anglesBtn.setAttribute('aria-pressed', String(showAngles));
+    anglesBtn.classList.toggle('btn-secondary', showAngles);
+    anglesBtn.classList.toggle('btn-ghost', !showAngles);
     renderFrame();
   });
 
