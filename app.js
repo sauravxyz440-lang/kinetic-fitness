@@ -8,7 +8,7 @@ import {
   ACCENT_PRESETS,
   getExerciseById,
   isoDate,
-} from './data.js?v=7';
+} from './data.js?v=8';
 import {
   getState,
   updateState,
@@ -30,10 +30,10 @@ import {
   getExercisePR,
   getMuscleBreakdown,
   addHydration,
-} from './store.js?v=7';
-import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=7';
-import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=7';
-import { mountExercise3D } from './exercise3d.js?v=7';
+} from './store.js?v=8';
+import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=8';
+import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=8';
+import { mountExercise3D } from './exercise3d.js?v=8';
 
 // Coach email notification endpoint for new client sign-ups (FormSubmit — free static email relay)
 const LEAD_NOTIFY_ENDPOINT = 'https://formsubmit.co/ajax/sauravxyz440@gmail.com';
@@ -1133,6 +1133,7 @@ function openSettingsModal() {
         <button type="button" class="btn btn-secondary btn-sm" id="btn-switch-profile">New Client Sign-Up</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">Export JSON Backup</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-import-json">Import Backup</button>
+        <a class="btn btn-ghost btn-sm" href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
         <button type="button" class="btn btn-danger btn-sm" id="btn-reset-demo">Reset Demo Data</button>
       </div>
     `,
@@ -2369,6 +2370,59 @@ function openWelcomeModal() {
   };
 
   renderStep();
+}
+
+// Installable PWA Support (Android Chrome prompt + iPhone Safari instructions)
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+
+function handleInstallAppClick() {
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+    showToast('Kinetic is already installed on your device!');
+    return;
+  }
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then((choice) => {
+      if (choice.outcome === 'accepted') showToast('Kinetic installed to your Home Screen!');
+      deferredInstallPrompt = null;
+    });
+    return;
+  }
+  openModal({
+    title: 'Install Kinetic App',
+    bodyHtml: `
+      <p class="text-sm muted">Install Kinetic right onto your phone or computer Home Screen — free, fullscreen, and works offline:</p>
+      <div class="guide-block">
+        <strong class="text-sm">On Android (Chrome / Edge)</strong>
+        <p class="text-xs muted">Tap the browser menu (<strong>⋮</strong> top-right) → <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+      </div>
+      <div class="guide-block">
+        <strong class="text-sm">On iPhone / iPad (Safari)</strong>
+        <p class="text-xs muted">Tap the <strong>Share</strong> button (↑) at the bottom → scroll down and tap <strong>Add to Home Screen</strong> → <strong>Add</strong>.</p>
+      </div>
+      <div class="guide-block">
+        <strong class="text-sm">On Desktop (Chrome / Edge)</strong>
+        <p class="text-xs muted">Click the <strong>Install icon</strong> in the right side of the browser address bar.</p>
+      </div>
+    `,
+    footerHtml: `<button type="button" class="btn btn-primary" data-action="close-modal">Got It</button>`,
+    onMount: (body, footer) => {
+      footer.querySelector('[data-action="close-modal"]').addEventListener('click', closeModal);
+    },
+  });
+}
+
+document.getElementById('btn-install-app')?.addEventListener('click', handleInstallAppClick);
+
+// Register Service Worker for offline PWA mode
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js?v=8').catch(() => {});
+  });
 }
 
 // Boot — friendly landing page with prominent Sign Up Free button (no jarring auto-popup)
