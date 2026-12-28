@@ -49,9 +49,21 @@
       padding: 0;
       font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
       color: var(--ink);
-      background: #ffffff;
+      background: #e9eee9;
       line-height: 1.45;
       font-size: 9.5pt;
+    }
+
+    #root {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: #ffffff;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    @media print {
+      html, body { background: #ffffff; }
+      #root { max-width: none; box-shadow: none; }
     }
 
     h1, h2, h3, h4, p {
@@ -577,7 +589,7 @@
   <div id="root"><p class="loading-note">Generating Kinetic Fitness Guide…</p></div>
 
   <script type="module">
-    import { EXERCISES, DEFAULT_TEMPLATES, getExerciseById } from './data.js?v=6';
+    import { EXERCISES, DEFAULT_TEMPLATES, getExerciseById } from './data.js?v=7';
 
     const esc = (s) => String(s ?? '')
       .replaceAll('&', '&amp;')
