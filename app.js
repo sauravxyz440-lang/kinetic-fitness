@@ -8,7 +8,7 @@ import {
   ACCENT_PRESETS,
   getExerciseById,
   isoDate,
-} from './data.js?v=6';
+} from './data.js?v=7';
 import {
   getState,
   updateState,
@@ -30,10 +30,46 @@ import {
   getExercisePR,
   getMuscleBreakdown,
   addHydration,
-} from './store.js?v=6';
-import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=6';
-import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=6';
-import { mountExercise3D } from './exercise3d.js?v=6';
+} from './store.js?v=7';
+import { renderRing, renderBarChart, renderLineChart, renderHeatmap } from './charts.js?v=7';
+import { playSetComplete, playRestDone, playWorkoutComplete } from './audio.js?v=7';
+import { mountExercise3D } from './exercise3d.js?v=7';
+
+// Coach email notification endpoint for new client sign-ups (FormSubmit — free static email relay)
+const LEAD_NOTIFY_ENDPOINT = 'https://formsubmit.co/ajax/sauravxyz440@gmail.com';
+
+function sendSignUpLeadEmail(lead) {
+  try {
+    const goalObj = GOAL_PRESETS.find((g) => g.id === lead.goal);
+    const payload = {
+      _subject: `New Kinetic Sign-Up: ${lead.name}`,
+      _template: 'table',
+      _captcha: 'false',
+      'Client Name': lead.name,
+      'Client Email': lead.email || 'Not provided',
+      'Primary Goal': goalObj ? goalObj.label : lead.goal,
+      'Experience Level': lead.experience,
+      'Weight Unit': lead.unit.toUpperCase(),
+      'Theme & Accent': `${lead.theme} / ${lead.accent}`,
+      'Workouts Per Week': String(lead.goals?.weeklyWorkouts ?? ''),
+      'Daily Active Minutes': String(lead.goals?.dailyMinutes ?? ''),
+      'Daily Water Goal (ml)': String(lead.goals?.dailyWaterMl ?? ''),
+      'Starting Data': lead.startFresh ? 'Start Fresh (Blank Log)' : 'Loaded Sample History',
+      'Signed Up At': new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+      'App URL': window.location.href,
+    };
+    fetch(LEAD_NOTIFY_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
+  } catch {
+    // Never block the user's app experience if offline or blocked
+  }
+}
 
 // UI transient state
 let currentRoute = 'dashboard';
@@ -1243,9 +1279,9 @@ function renderDashboard() {
     ? `
     <section class="signup-banner" aria-label="Sign up and personalize Kinetic">
       <div class="signup-banner-copy">
-        <span class="privacy-pill">Free · No Password Needed · Private on Your Device</span>
+        <span class="privacy-pill">Free · No Password Needed · Quick 20s Setup</span>
         <h2>Sign up in 20 seconds &amp; make Kinetic yours</h2>
-        <p>Add your name, pick your fitness goal, choose your favorite theme color, and start fresh with your own workout log.</p>
+        <p>Add your name, pick your fitness goal, choose your favorite theme color, and start fresh with your own workout log. Your sign-up details are shared with the Kinetic coach while workouts stay on your device.</p>
         <div class="signup-trust-row">
           <span class="badge">✓ 25 3D Exercises</span>
           <span class="badge">✓ 4 Color Themes</span>
@@ -2142,7 +2178,7 @@ function openWelcomeModal() {
         ${
           isStep1
             ? `
-          <span class="privacy-pill">Free · No password required · Saved on your device</span>
+          <span class="privacy-pill">Free · No password required · Details shared with coach</span>
           <div class="form-grid">
             <div class="field">
               <label for="su-name">Full Name *</label>
@@ -2323,6 +2359,7 @@ function openWelcomeModal() {
               },
               { startFresh: draft.startFresh },
             );
+            sendSignUpLeadEmail(draft);
             closeModal();
             showToast(`Welcome, ${draft.name}! Your Kinetic app is ready.`);
           });
